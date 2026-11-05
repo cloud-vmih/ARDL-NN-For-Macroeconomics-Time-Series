@@ -21,7 +21,7 @@ def _adf_pvalue(series: pd.Series, min_obs: int) -> float:
     if len(clean) < min_obs or clean.nunique() <= 1:
         return float("nan")
     try:
-        return float(adfuller(clean, autolag="AIC")[1])
+        return float(adfuller(clean, autolag="AIC", result_object=False)[1])
     except (ValueError, TypeError, FloatingPointError):
         return float("nan")
 

@@ -40,7 +40,12 @@ from vmd_ardl_ffnn.shared_mean_benchmark_experiments import (
 from vmd_ardl_ffnn.vmd_cache import ContentAddressedVMDCache
 from vmd_ardl_ffnn.advanced_arguments import parse_args
 from vmd_ardl_ffnn.advanced_config import build_experiment_config, build_varnn_config
-from vmd_ardl_ffnn.dataset_profiles import build_us_unemployment_profile, _validate_us_unemployment_result, _is_macro_dataset
+from vmd_ardl_ffnn.dataset_profiles import (
+    build_cpi_ardl_profile,
+    build_us_unemployment_profile,
+    _validate_us_unemployment_result,
+    _is_macro_dataset,
+)
 from vmd_ardl_ffnn.workflow_dispatch import run_pipeline, print_metrics_summary
 
 
@@ -295,7 +300,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     profile_metadata: dict[str, object] = {}
-    if args.pipeline == "shared-mean-benchmark" and args.dataset_profile == "us-unemployment":
+    if args.pipeline == "ardl" and args.dataset_profile == "cpi-forecast":
+        try:
+            provisional, profile_metadata = build_cpi_ardl_profile(
+                csv_path,
+                Path("results"),
+            )
+        except (OSError, ValueError) as exc:
+            print(f"Cannot start CPI ARDL study: {exc}", file=sys.stderr)
+            return 2
+    elif args.pipeline == "shared-mean-benchmark" and args.dataset_profile == "us-unemployment":
         try:
             provisional, profile_metadata = build_us_unemployment_profile(
                 csv_path, Path("results"),
@@ -328,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     try:
         run_dir = prepare_run_directory(args.output_root, args.pipeline, provisional, args.run_id)
-        if profile_metadata:
+        if "source_audit_path" in profile_metadata:
             source_audit = Path(str(profile_metadata["source_audit_path"]))
             copied_audit = run_dir / "source_audit.json"
             copied_audit.write_bytes(source_audit.read_bytes())

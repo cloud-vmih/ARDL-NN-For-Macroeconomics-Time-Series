@@ -19,6 +19,10 @@ def run_pipeline(
     include_varnn: bool = True,
     block_subset_search_strategy: str = "full_grid",
 ):
+    if pipeline == "ardl":
+        from .ardl_baseline import run_ardl_pipeline
+
+        return run_ardl_pipeline(csv_path, config), "metrics"
     experiment = VMDARDLFFNNExperiment(config)
     if pipeline == "vmd":
         return experiment.run(csv_path), "final_metrics"

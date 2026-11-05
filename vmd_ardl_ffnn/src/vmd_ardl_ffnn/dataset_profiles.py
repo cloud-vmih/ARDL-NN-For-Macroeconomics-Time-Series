@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import replace
 import json
 from pathlib import Path
 
@@ -10,7 +11,8 @@ import numpy as np
 import pandas as pd
 
 from .artifacts import file_sha256
-from .config import ExperimentConfig, TensorFlowRuntimeConfig
+from .config import DataConfig, ExperimentConfig, TensorFlowRuntimeConfig
+from .advanced_config import build_experiment_config
 from .macro_benchmark import build_macro_experiment_config
 from .shared_mean_benchmark_experiments import NAIVE_PIPELINE, SHARED_MEAN_BENCHMARK_PIPELINES
 
@@ -20,6 +22,72 @@ US_UNEMPLOYMENT_FEATURES = (
     "cpi_all_items",
     "industrial_prod",
 )
+
+CPI_FORECAST_TARGET = "cpi_mom_inflation"
+CPI_FORECAST_FEATURES = (
+    "broad_money",
+    "ppi_qoq",
+    "wti",
+    "gold",
+    "policy_rate",
+    "VNINDEX",
+    "NIKKEI225",
+    "USDVND",
+)
+
+
+def build_cpi_ardl_profile(
+    csv_path: Path,
+    output_dir: Path,
+) -> tuple[ExperimentConfig, dict[str, object]]:
+    """Validate the fixed monthly CPI panel and build its standalone ARDL profile."""
+    expected_columns = ("date", CPI_FORECAST_TARGET, *CPI_FORECAST_FEATURES)
+    frame = pd.read_csv(csv_path)
+    if tuple(frame.columns) != expected_columns:
+        raise ValueError(f"CPI ARDL panel columns must be {expected_columns}.")
+    dates = pd.to_datetime(frame["date"], errors="raise")
+    expected_dates = pd.date_range("1995-01-01", "2024-12-01", freq="MS")
+    if len(frame) != 360 or not dates.equals(pd.Series(expected_dates, name="date")):
+        raise ValueError("CPI ARDL panel must cover every month from 1995-01 to 2024-12.")
+    values = frame.loc[:, expected_columns[1:]].apply(pd.to_numeric, errors="coerce")
+    if not np.isfinite(values.to_numpy(float)).all():
+        raise ValueError("CPI ARDL panel contains missing or nonfinite values.")
+
+    base = build_experiment_config("ardl", output_dir)
+    config = ExperimentConfig(
+        data=DataConfig(
+            date_col="date",
+            target=CPI_FORECAST_TARGET,
+            features=CPI_FORECAST_FEATURES,
+            freq="MS",
+            log_transform=False,
+            missing_period_policy="raise",
+            missing_value_policy="raise",
+        ),
+        vmd=base.vmd,
+        ardl=replace(base.ardl, max_target_lag=6, max_exog_lag=2, causal=True),
+        ffnn=base.ffnn,
+        hard_ffnn=base.hard_ffnn,
+        diagnostics=base.diagnostics,
+        stationarity=base.stationarity,
+        tensorflow=base.tensorflow,
+        train_ratio=0.70,
+        val_ratio=0.15,
+        output_dir=output_dir,
+        forecast_protocol="rolling_one_step",
+    )
+    metadata: dict[str, object] = {
+        "dataset_profile": "cpi-forecast",
+        "dataset_sha256": file_sha256(csv_path),
+        "target": CPI_FORECAST_TARGET,
+        "features": CPI_FORECAST_FEATURES,
+        "date_start": "1995-01-01",
+        "date_end": "2024-12-01",
+        "row_count": 360,
+        "selection_scope": "train_only",
+        "forecast_protocol": "expanding_refit_rolling_one_step",
+    }
+    return config, metadata
 
 def build_us_unemployment_profile(
     csv_path: Path,

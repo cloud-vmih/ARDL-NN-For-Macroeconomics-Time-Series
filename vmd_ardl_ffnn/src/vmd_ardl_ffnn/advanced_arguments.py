@@ -8,6 +8,7 @@ from pathlib import Path
 PIPELINE_MODE = "vmd-ardl-select-order"
 
 PIPELINE_CHOICES = (
+    "ardl",
     "vmd",
     "no-vmd",
     "both",
@@ -29,7 +30,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--pipeline", choices=PIPELINE_CHOICES, default=PIPELINE_MODE)
     parser.add_argument("--data", type=Path, required=True, help="Input CSV; must be selected explicitly.")
     parser.add_argument(
-        "--dataset-profile", choices=("legacy-export", "us-unemployment"),
+        "--dataset-profile", choices=("legacy-export", "us-unemployment", "cpi-forecast"),
         default="legacy-export",
         help="Audited US unemployment data for shared-mean-benchmark, or legacy export data.",
     )
@@ -100,6 +101,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     if args.dataset_profile == "us-unemployment":
         if args.pipeline != "shared-mean-benchmark":
             parser.error("--dataset-profile us-unemployment requires shared-mean-benchmark")
+    if args.dataset_profile == "cpi-forecast" and args.pipeline != "ardl":
+        parser.error("--dataset-profile cpi-forecast requires --pipeline ardl")
+    if args.pipeline == "ardl" and args.dataset_profile != "cpi-forecast":
+        parser.error("--pipeline ardl requires --dataset-profile cpi-forecast")
     if args.skip_varnn and args.pipeline not in {"benchmark", "block-proposed-benchmark"}:
         parser.error("--skip-varnn is supported only by benchmark and block-proposed-benchmark")
     if "df_final.csv" in {args.data.name, args.data.resolve().name}:
