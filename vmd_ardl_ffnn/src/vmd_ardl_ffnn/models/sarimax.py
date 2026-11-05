@@ -88,7 +88,22 @@ def fit_predict_sarimax(
     )
     first = config.exog_lag
     fit_endog = endog[first:fit_end]
-    fit_exog = exog[first:fit_end] if exog is not None else None
+    if exog is not None:
+        fit_exog = exog[first:fit_end]
+        # A regressor that is constant in the fit window is unidentified when
+        # the model also includes an intercept.  This can occur in fixed macro
+        # panels (for example, CPI's ppi_qoq history), so exclude it from both
+        # fitting and forecasting rather than making every candidate fail.
+        varying = np.ptp(fit_exog, axis=0) > 1e-12
+        exog = exog[:, varying] if varying.any() else None
+        fit_exog = fit_exog[:, varying] if varying.any() else None
+        if fit_exog is not None:
+            exog_mean = fit_exog.mean(axis=0)
+            exog_scale = fit_exog.std(axis=0)
+            exog = (exog - exog_mean) / exog_scale
+            fit_exog = exog[first:fit_end]
+    else:
+        fit_exog = None
     if len(fit_endog) < 24:
         raise ValueError("SARIMAX requires at least 24 forecast-safe fit rows.")
 

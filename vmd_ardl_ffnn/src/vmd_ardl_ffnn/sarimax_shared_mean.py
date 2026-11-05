@@ -90,6 +90,14 @@ def run_sarimax_validation_selected(
             "trend": sarimax_config.trend,
             "status": "failed",
             "error": "",
+            "aic": np.nan,
+            "converged": False,
+            "iterations": 0,
+            "Val Level RMSE": np.nan,
+            "Val Level MAE": np.nan,
+            "Val Level MAPE": np.nan,
+            "Val Level R2": np.nan,
+            "Val Level Directional_Accuracy": np.nan,
         }
         try:
             predicted, aic, converged, iterations = fit_predict_sarimax(
