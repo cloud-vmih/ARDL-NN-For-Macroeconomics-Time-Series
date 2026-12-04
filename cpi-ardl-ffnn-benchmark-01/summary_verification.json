@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "configuration_count": 30,
+  "aggregate_rows": 60,
+  "per_seed_metric_rows": 276,
+  "forecast_rows": 15042,
+  "max_absolute_mean_metric_difference": 5.684341886080802e-14,
+  "neural_fit_count": 945,
+  "deterministic_high_level_fit_count": 6,
+  "model_refit_performed": false,
+  "source_sha256": {
+    "manifest.json": "7dcd11dd9971d48e3b735147b03a33ecfbc264955e4944b616cbab2a4784647c",
+    "all_config_forecasts.csv": "1fda381b187c69ba5b46831260e59498781eef0239b88249fcd72bed3d9ae753",
+    "all_config_metrics.csv": "4de3c076d4851c58ca2c15588d6d12b7d10397db86abac2acd35e112f5501c82",
+    "selected_configurations.csv": "7cce1412c4ba491b12d12ece0e302d9752a7db450801f4cb33a9c40aa1d039cf",
+    "benchmark_metrics_comparison.csv": "df9bcb3cfa3e75720089f5f3596a801c3241d70528e57c7dba4a31549a42a6f0",
+    "training_audit.csv": "4d11ab152cdce1f861bd81c915749c1c2db1f6ae8f39bb889b6598ad23a7b3c5",
+    "efficiency_summary.csv": "0536459ac7b052f6c0423601eb1ac66719b8f73f77b5e9cdd1ff920851198098"
+  }
+}

@@ -1,0 +1,67 @@
+dataset,model,configuration_id,split,RMSE,RMSE_sd
+CPI,ardl_ffnn_no_vmd,h16_tanh_lr0p0003,test,0.523546357670521,0.026527878674213672
+CPI,ardl_ffnn_no_vmd,h16_tanh_lr0p0003,validation,0.5166097395273539,0.01910083026463145
+CPI,ardl_ffnn_no_vmd,h24_tanh_lr0p0003,test,0.5242976172896034,0.03819281843216828
+CPI,ardl_ffnn_no_vmd,h24_tanh_lr0p0003,validation,0.5110343237647028,0.013884285770795528
+CPI,ardl_ffnn_no_vmd,h32_tanh_lr0p0003,test,0.5189352801448887,0.017283219210044488
+CPI,ardl_ffnn_no_vmd,h32_tanh_lr0p0003,validation,0.5227030125355413,0.010025439455193045
+CPI,ardl_ffnn_no_vmd,h64_tanh_lr0p0003,test,0.5103620851360361,0.008491487335815267
+CPI,ardl_ffnn_no_vmd,h64_tanh_lr0p0003,validation,0.5124754910065809,0.005136291526318354
+CPI,ardl_ffnn_no_vmd,h8_tanh_lr0p0003,test,0.5887156469873694,0.0692069775849375
+CPI,ardl_ffnn_no_vmd,h8_tanh_lr0p0003,validation,0.5421711128480491,0.040905192957344697
+CPI,ardlnn_nodes_from_lags,h17_tanh_lr0p0003,test,0.5921882453633386,0.05962161524167201
+CPI,ardlnn_nodes_from_lags,h17_tanh_lr0p0003,validation,0.5580287044311213,0.045856146225917355
+CPI,ardlnn_wrapper_nodes_from_lags,h15_tanh_lr0p0003,test,0.5548822143101219,0.022922806415434007
+CPI,ardlnn_wrapper_nodes_from_lags,h15_tanh_lr0p0003,validation,0.5203817824880758,0.030831623585927205
+CPI,varnn_nodes_from_input,h30_tanh_lr0p0003,test,0.5741159339106658,0.062076557590286054
+CPI,varnn_nodes_from_input,h30_tanh_lr0p0003,validation,0.5580785037431044,0.04725868425743859
+CPI,lstm,h8x21_sigmoid_sgd_lr0p1_dropout0p2x0p4_window10,test,0.5837040231357393,0.029036030520149008
+CPI,lstm,h8x21_sigmoid_sgd_lr0p1_dropout0p2x0p4_window10,validation,0.5558006222614666,0.014429730110611678
+CPI,sarimax,"order(1, 1, 1)_seasonal(0, 0, 0, 12)",test,0.548826394294401,
+CPI,sarimax,"order(1, 1, 1)_seasonal(0, 0, 0, 12)",validation,0.5432896997111165,
+CPI,naive_last_observation,last_value,test,0.8536100399584994,
+CPI,naive_last_observation,last_value,validation,0.7162830145469721,
+Housing,ardl_ffnn_no_vmd,h16_tanh_lr0p0003,test,8.072092607096266,0.6301612495451939
+Housing,ardl_ffnn_no_vmd,h16_tanh_lr0p0003,validation,8.378059418646755,0.4838281032053045
+Housing,ardl_ffnn_no_vmd,h24_tanh_lr0p0003,test,7.844328965372429,0.15492545131799793
+Housing,ardl_ffnn_no_vmd,h24_tanh_lr0p0003,validation,8.158771090689527,0.21140907830838532
+Housing,ardl_ffnn_no_vmd,h32_tanh_lr0p0003,test,8.139253039634632,0.5983774496976029
+Housing,ardl_ffnn_no_vmd,h32_tanh_lr0p0003,validation,8.16365150677144,0.25955375300949457
+Housing,ardl_ffnn_no_vmd,h64_tanh_lr0p0003,test,8.17769035083712,0.26654615632681156
+Housing,ardl_ffnn_no_vmd,h64_tanh_lr0p0003,validation,7.990894729163967,0.1860515177139012
+Housing,ardl_ffnn_no_vmd,h8_tanh_lr0p0003,test,8.600745663860403,0.7782784236927466
+Housing,ardl_ffnn_no_vmd,h8_tanh_lr0p0003,validation,8.686891021464898,0.17827146570496835
+Housing,ardlnn_nodes_from_lags,h14_tanh_lr0p0003,test,7.874199724583112,0.29826138906661653
+Housing,ardlnn_nodes_from_lags,h14_tanh_lr0p0003,validation,8.664625278973881,0.2309682323812662
+Housing,ardlnn_wrapper_nodes_from_lags,h16_tanh_lr0p0003,test,9.098637764353764,1.4206911286279333
+Housing,ardlnn_wrapper_nodes_from_lags,h16_tanh_lr0p0003,validation,8.431270474229184,0.2521669308549154
+Housing,varnn_nodes_from_input,h20_tanh_lr0p0003,test,9.08816692022178,0.8487322694772759
+Housing,varnn_nodes_from_input,h20_tanh_lr0p0003,validation,8.811882316417,0.4919001265639658
+Housing,lstm,h8x21_sigmoid_sgd_lr0p1_dropout0p2x0p4_window10,test,8.364436590063207,0.06409372561841926
+Housing,lstm,h8x21_sigmoid_sgd_lr0p1_dropout0p2x0p4_window10,validation,8.979645964211567,0.11969084782956906
+Housing,sarimax,"order(1, 0, 0)_seasonal(1, 0, 0, 12)",test,8.835043924790787,
+Housing,sarimax,"order(1, 0, 0)_seasonal(1, 0, 0, 12)",validation,8.243980289938884,
+Housing,naive_last_observation,last_value,test,14.24376460258008,
+Housing,naive_last_observation,last_value,validation,13.457902254013604,
+Unemployment,ardl_ffnn_no_vmd,h16_tanh_lr0p0003,test,0.4805323390996419,0.1914765604661008
+Unemployment,ardl_ffnn_no_vmd,h16_tanh_lr0p0003,validation,1.6830278818600664,0.07804013376235588
+Unemployment,ardl_ffnn_no_vmd,h24_tanh_lr0p0003,test,0.35261835449573714,0.06418907060515824
+Unemployment,ardl_ffnn_no_vmd,h24_tanh_lr0p0003,validation,1.74159239647977,0.049692328005658676
+Unemployment,ardl_ffnn_no_vmd,h32_tanh_lr0p0003,test,0.2636234518554931,0.02878563001182725
+Unemployment,ardl_ffnn_no_vmd,h32_tanh_lr0p0003,validation,1.7482960453494456,0.06273691000925437
+Unemployment,ardl_ffnn_no_vmd,h64_tanh_lr0p0003,test,0.2313011994981485,0.024612250884241318
+Unemployment,ardl_ffnn_no_vmd,h64_tanh_lr0p0003,validation,1.5867866665343748,0.0764243974417586
+Unemployment,ardl_ffnn_no_vmd,h8_tanh_lr0p0003,test,0.6391549694702248,0.22900055320341065
+Unemployment,ardl_ffnn_no_vmd,h8_tanh_lr0p0003,validation,1.9440262036368054,0.1467100197844012
+Unemployment,ardlnn_nodes_from_lags,h18_tanh_lr0p0003,test,0.43028287599355125,0.14793150438829053
+Unemployment,ardlnn_nodes_from_lags,h18_tanh_lr0p0003,validation,1.6977021744998506,0.06180685486480603
+Unemployment,ardlnn_wrapper_nodes_from_lags,h18_tanh_lr0p0003,test,0.43028287599355125,0.14793150438829053
+Unemployment,ardlnn_wrapper_nodes_from_lags,h18_tanh_lr0p0003,validation,1.6977021744998506,0.06180685486480603
+Unemployment,varnn_nodes_from_input,h10_tanh_lr0p0003,test,0.46232913066529324,0.16747571912991388
+Unemployment,varnn_nodes_from_input,h10_tanh_lr0p0003,validation,2.122341462773105,0.45462295681023845
+Unemployment,lstm,h8x21_sigmoid_sgd_lr0p1_dropout0p2x0p4_window10,test,2.230770296037936,0.0925189577955971
+Unemployment,lstm,h8x21_sigmoid_sgd_lr0p1_dropout0p2x0p4_window10,validation,2.797491618815056,0.08469896393004137
+Unemployment,sarimax,"order(1, 0, 0)_seasonal(0, 0, 0, 12)",test,0.2375868782184314,
+Unemployment,sarimax,"order(1, 0, 0)_seasonal(0, 0, 0, 12)",validation,1.6080651353868012,
+Unemployment,naive_last_observation,last_value,test,0.1501772002980536,
+Unemployment,naive_last_observation,last_value,validation,1.6165583409098532,

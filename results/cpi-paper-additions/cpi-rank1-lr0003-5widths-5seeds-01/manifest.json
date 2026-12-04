@@ -1,0 +1,28 @@
+{
+  "rank1": {
+    "selected_configuration": "h64_tanh_lr0p0003",
+    "selection_mean_validation_RMSE": 0.5248588321447334,
+    "mean_test_RMSE": 0.5404675138498664,
+    "sd_test_RMSE": 0.012778859193707432,
+    "elapsed_seconds": 348.5746565199988,
+    "selection_fits": 25,
+    "refit_fits": 25,
+    "hidden_units": [
+      8,
+      16,
+      24,
+      32,
+      64
+    ],
+    "learning_rates": [
+      0.0003
+    ],
+    "seeds": [
+      7,
+      42,
+      123,
+      2024,
+      2025
+    ]
+  }
+}

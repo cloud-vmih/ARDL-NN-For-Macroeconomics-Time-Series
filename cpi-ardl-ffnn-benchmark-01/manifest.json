@@ -1,0 +1,486 @@
+{
+  "run_id": "cpi-ardl-ffnn-benchmark-01",
+  "pipeline": "ardl-ffnn-benchmark",
+  "dataset": "/home/cloud/cloud/DA/Project/data/cpi/processed/cpi_forecast_4_features.csv",
+  "status": "success",
+  "error": null,
+  "forecast_protocol": "rolling_one_step",
+  "config_hash": "a8664a83",
+  "config": {
+    "data": {
+      "date_col": "date",
+      "target": "cpi_mom_inflation",
+      "features": [
+        "broad_money",
+        "wti",
+        "policy_rate",
+        "USDVND"
+      ],
+      "freq": "MS",
+      "log_transform": false,
+      "missing_period_policy": "raise",
+      "missing_value_policy": "raise"
+    },
+    "vmd": {
+      "modes": 3,
+      "backend": "sktime",
+      "alpha": 2000.0,
+      "tau": 0.0,
+      "dc": false,
+      "init": 1,
+      "tolerance": 1e-07,
+      "max_iterations": 500
+    },
+    "ardl": {
+      "max_target_lag": 6,
+      "max_exog_lag": 6,
+      "top_n": 3,
+      "ic": "aic",
+      "trend": "c",
+      "causal": true,
+      "target_lag_strategy": "ardl_select_order",
+      "fixed_target_lags": [
+        1,
+        12
+      ],
+      "target_lag_top_n": 2,
+      "force_target_lag_1": true,
+      "target_lag_preset": "acf_pacf",
+      "target_lag_candidates": [],
+      "target_lag_acf_pacf_top_n": 3,
+      "target_lag_acf_pacf_max_lags_per_set": 3,
+      "lag_spec_strategy": "staged",
+      "max_lag_specs": 16,
+      "selection_failure_policy": "raise",
+      "exog_lag_strategy": "ardl_screen",
+      "fixed_exog_lags": [
+        1
+      ]
+    },
+    "ffnn": {
+      "hidden_layer_candidates": [
+        1
+      ],
+      "hidden_width_multipliers": [
+        1.0
+      ],
+      "hidden_units_candidates": [
+        32
+      ],
+      "alpha_grid": [
+        0.0
+      ],
+      "seed_grid": [
+        7,
+        42,
+        123,
+        2024,
+        2025
+      ],
+      "activation": "tanh",
+      "activation_grid": [
+        "tanh"
+      ],
+      "learning_rate_init": 0.001,
+      "learning_rate_grid": [
+        0.001
+      ],
+      "max_iter": 100,
+      "min_train": 30,
+      "min_val": 8,
+      "min_test": 8,
+      "search_strategy": "full_grid",
+      "fast_hidden_units": null,
+      "fast_hidden_layers": 1,
+      "fast_hidden_width_multiplier": 1.0,
+      "fast_alpha": 0.001,
+      "fast_max_iter": 75,
+      "top_k_lag_specs": 4,
+      "top_component_candidates": 3,
+      "lag_screen_folds": 3,
+      "lag_screen_validation_size": 12,
+      "lag_screen_learning_rate_grid": [],
+      "lag_screen_selection_rule": "one_standard_error",
+      "final_selection_scale": "level",
+      "scaler": "minmax",
+      "batch_size": 32,
+      "validation_fraction": 0.0,
+      "early_stopping_patience": 12,
+      "reduce_lr_patience": 6,
+      "reduce_lr_factor": 0.5,
+      "min_learning_rate": 1e-05,
+      "dropout_rate": 0.0
+    },
+    "hard_ffnn": {
+      "policy_version": "frequency_lag_balanced_v1",
+      "low_frequency_max": 0.125,
+      "mid_frequency_max": 0.25,
+      "high_entropy_min": 0.7,
+      "irregular_roughness_min": 1.5,
+      "irregular_entropy_min": 0.65,
+      "heavy_input_ratio": 0.2,
+      "heavy_width_scale": 0.75,
+      "min_width": 4,
+      "max_width": 32,
+      "alpha_levels": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1
+      ],
+      "top_component_candidates": 3
+    },
+    "diagnostics": {
+      "lags": 12,
+      "granger_maxlag": 2,
+      "alpha": 0.05
+    },
+    "stationarity": {
+      "enabled": true,
+      "alpha": 0.05,
+      "min_obs": 12
+    },
+    "tensorflow": {
+      "device": "gpu",
+      "gpu_index": 0,
+      "deterministic_ops": true,
+      "memory_growth": true,
+      "run_eagerly": false
+    },
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "output_dir": "/home/cloud/cloud/DA/Project/results/ardl-ffnn-benchmark/cpi-ardl-ffnn-benchmark-01",
+    "forecast_protocol": "rolling_one_step"
+  },
+  "metadata": {
+    "dataset_profile": "cpi-selected-four",
+    "panel_sha256": "03cd438c451af4602ccb94884804264f4cbb9fceb4d6a9f249267852b95e9f6c",
+    "source_audit_sha256": "91e47450cfe864775e9fa49dee06edfe998ec65509eb14b89a54ac4fb5fa55b1",
+    "source_audit_path": "/home/cloud/cloud/DA/Project/data/cpi/processed/cpi_forecast_4_features.audit.json",
+    "source_release_timing_verified": false,
+    "forecast_origin_rule": "lagged inputs through t-1; source release timing not verified",
+    "benchmark_model_set": [
+      "ardl_ffnn_no_vmd",
+      "varnn",
+      "lstm",
+      "ardl"
+    ],
+    "paper_seeds": [
+      7,
+      42,
+      123,
+      2024,
+      2025
+    ],
+    "paper_benchmark_schema": 1,
+    "configuration_plan": {
+      "ardl_ffnn_no_vmd": [
+        {
+          "configuration_id": "h16_tanh_lr0p0003",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h16_tanh_lr0p001",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h16_tanh_lr0p003",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p0003",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p001",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p003",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p0003",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p001",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p003",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        }
+      ],
+      "varnn": [
+        {
+          "configuration_id": "h16_tanh_lr0p0003",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h16_tanh_lr0p001",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h16_tanh_lr0p003",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p0003",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p001",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p003",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p0003",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p001",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p003",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        }
+      ],
+      "lstm": [
+        {
+          "configuration_id": "h16_tanh_lr0p0003",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h16_tanh_lr0p001",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h16_tanh_lr0p003",
+          "hidden_units": 16,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p0003",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p001",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h32_tanh_lr0p003",
+          "hidden_units": 32,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p0003",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.0003,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p001",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.001,
+          "criterion": null
+        },
+        {
+          "configuration_id": "h64_tanh_lr0p003",
+          "hidden_units": 64,
+          "activation": "tanh",
+          "learning_rate": 0.003,
+          "criterion": null
+        }
+      ],
+      "ardl": [
+        {
+          "configuration_id": "aic",
+          "hidden_units": null,
+          "activation": null,
+          "learning_rate": null,
+          "criterion": "aic"
+        },
+        {
+          "configuration_id": "bic",
+          "hidden_units": null,
+          "activation": null,
+          "learning_rate": null,
+          "criterion": "bic"
+        },
+        {
+          "configuration_id": "hqic",
+          "hidden_units": null,
+          "activation": null,
+          "learning_rate": null,
+          "criterion": "hqic"
+        }
+      ]
+    },
+    "configuration_plan_sha256": "ea4e68e1551f8d3b0f2735026cb8caf8ef594a90ef61c37fa7a1141d1cbda27a",
+    "neural_training_protocol": "explicit_configuration_external_val_frozen_minmax_fixed_refit_v1",
+    "common_hold_back": 6,
+    "ardl_hold_back": 6,
+    "max_target_lag": 6,
+    "max_exog_lag": 6,
+    "fast_screen": false,
+    "scaler_feature_range": [
+      -1.0,
+      1.0
+    ],
+    "scaler_fit_scope": "initial_transformed_train_series",
+    "refit_scaler": false,
+    "ffnn_refit_policy": "fixed_best_epoch_full_history_v1",
+    "ffnn_early_stopping_policy": "external_validation_full_train_v1",
+    "configuration_selection": "minimum_mean_validation_level_RMSE",
+    "configuration_tie_break": "declared_plan_order",
+    "var_lag_selection": "minimum_finite_train_AIC_over_admissible_lags_1_to_6",
+    "proposed_pipeline": "ardl_ffnn_no_vmd",
+    "prediction_outputs": {
+      "ardl_ffnn_no_vmd": 1,
+      "varnn": 5,
+      "lstm": 1,
+      "ardl": 1
+    },
+    "deterministic_models": [
+      "ardl"
+    ],
+    "shuffle": true,
+    "early_stopping_min_delta": 1e-05,
+    "reduce_lr": false,
+    "batch_size": 32,
+    "max_epochs": 100,
+    "early_stopping_patience": 12,
+    "resume": false,
+    "run_source_audit_path": "/home/cloud/cloud/DA/Project/results/ardl-ffnn-benchmark/cpi-ardl-ffnn-benchmark-01/source_audit.json",
+    "selected_configurations": [
+      {
+        "pipeline": "ardl_ffnn_no_vmd",
+        "configuration_id": "h64_tanh_lr0p003",
+        "mean_validation_RMSE": 0.4958769933137126,
+        "plan_order": 8,
+        "selection_criterion": "mean_validation_level_RMSE",
+        "validation_rank": 1,
+        "selected": true
+      },
+      {
+        "pipeline": "varnn",
+        "configuration_id": "h32_tanh_lr0p003",
+        "mean_validation_RMSE": 0.5334270406286795,
+        "plan_order": 5,
+        "selection_criterion": "mean_validation_level_RMSE",
+        "validation_rank": 1,
+        "selected": true
+      },
+      {
+        "pipeline": "lstm",
+        "configuration_id": "h64_tanh_lr0p001",
+        "mean_validation_RMSE": 0.5104299261416919,
+        "plan_order": 7,
+        "selection_criterion": "mean_validation_level_RMSE",
+        "validation_rank": 1,
+        "selected": true
+      },
+      {
+        "pipeline": "ardl",
+        "configuration_id": "hqic",
+        "mean_validation_RMSE": 0.5511569736064617,
+        "plan_order": 2,
+        "selection_criterion": "mean_validation_level_RMSE",
+        "validation_rank": 1,
+        "selected": true
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-7.0.13-100.fc43.x86_64-x86_64-with-glibc2.42",
+    "dependencies": {
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "statsmodels": "0.14.6",
+      "scikit-learn": "1.7.2",
+      "matplotlib": "3.11.0",
+      "tensorflow": "2.15.1",
+      "keras": "2.15.0",
+      "sktime": "1.1.0"
+    }
+  },
+  "written_at_utc": "2026-11-05T08:04:11.857196+00:00"
+}

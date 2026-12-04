@@ -1,0 +1,5 @@
+Variable,Transform used,Decision basis
+PERMIT_growth_mom_pct,level,disabled
+GS10,level,disabled
+RPI_growth_mom_pct,level,disabled
+UNRATE,level,disabled

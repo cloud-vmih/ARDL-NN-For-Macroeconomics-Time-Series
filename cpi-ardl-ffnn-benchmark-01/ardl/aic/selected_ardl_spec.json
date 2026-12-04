@@ -1,0 +1,29 @@
+{
+  "target_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "exog_lags": {
+    "broad_money": [
+      1,
+      2
+    ],
+    "wti": [],
+    "policy_rate": [
+      1,
+      2,
+      3
+    ],
+    "USDVND": [
+      1,
+      2
+    ]
+  },
+  "criterion": "aic",
+  "selection_ic": 574.0389811300944,
+  "selection_nobs": 244
+}

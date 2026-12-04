@@ -1,0 +1,2 @@
+pipeline,configuration_id,split,MSE,RMSE,MAE,MAPE,R2,Directional_Accuracy
+gru,h128_tanh_lr0p0003_layers2_dropout0p2_window24,validation,6.646662895816841,2.577289828645297,1.292411047498049,1224.22716880891,-0.4588418932747155,58.769230769230774

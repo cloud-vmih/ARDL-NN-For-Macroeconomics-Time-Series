@@ -1,0 +1,6 @@
+pipeline,configuration_id,seed,selected_lag,n_train,n_val,n_refit_train_val,n_features,n_outputs,ffnn_best_epoch,ffnn_epochs_trained,refit_epochs,parameter_count,fit_weight_update_samples,fit_early_stopping_samples,refit_n_weight_update_samples,ffnn_early_stopping_source,refit_policy,refit_scaler,refit_validation_fraction,selection_training_seconds,refit_training_seconds
+lstm,h64_tanh_lr0p003,7,6,244,55,299,30,1,10,22,10,17985,244,55,299,external_validation,fixed_best_epoch_full_history_v1,False,0,2.362006207000377,1.4505841139998665
+lstm,h64_tanh_lr0p003,42,6,244,55,299,30,1,9,21,9,17985,244,55,299,external_validation,fixed_best_epoch_full_history_v1,False,0,2.4525092699996094,1.4771717890007494
+lstm,h64_tanh_lr0p003,123,6,244,55,299,30,1,14,26,14,17985,244,55,299,external_validation,fixed_best_epoch_full_history_v1,False,0,2.479164650999337,1.9557913469998311
+lstm,h64_tanh_lr0p003,2024,6,244,55,299,30,1,29,41,29,17985,244,55,299,external_validation,fixed_best_epoch_full_history_v1,False,0,3.62328095400062,1.9554821179999635
+lstm,h64_tanh_lr0p003,2025,6,244,55,299,30,1,10,22,10,17985,244,55,299,external_validation,fixed_best_epoch_full_history_v1,False,0,2.55634008800007,1.5040695530005905

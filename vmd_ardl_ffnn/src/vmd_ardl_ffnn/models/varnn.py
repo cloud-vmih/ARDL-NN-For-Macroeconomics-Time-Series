@@ -101,7 +101,9 @@ def _choose_var_lag(
         })
         return selected_lag, {}, maxlags, dummy_table
 
-    order_result = VAR(clean_frame).select_order(maxlags=maxlags)
+    if max_lag is not None:
+        maxlags = min(maxlags, int(max_lag))
+    order_result = VAR(clean_frame).select_order(maxlags=maxlags, trend="c")
     selected_orders = {key: int(value) for key, value in order_result.selected_orders.items()}
     if criterion not in selected_orders:
         raise ValueError(f"Unknown VAR lag criterion: {criterion}")
@@ -120,6 +122,7 @@ def _choose_var_lag(
             lag_selection_table.loc[value, "selected_by"] = f"{marker},{key}" if marker else key
     lag_selection_table["selected_lag_used"] = selected_lag
     lag_selection_table["lag_selection_mode"] = criterion
+    lag_selection_table["selection_method"] = "statsmodels_VAR_select_order"
 
     return selected_lag, selected_orders, maxlags, lag_selection_table
 
@@ -298,6 +301,9 @@ def run_varnn_pipeline(
         validation.index,
         test.index,
     )
+    # Preserve all input series, but train a scalar target-only output.
+    y_all = y_all[:, target_idx:target_idx + 1]
+    target_idx = 0
     train_mask = splits == "train"
     val_mask = splits == "validation"
     test_mask = splits == "test"
@@ -335,7 +341,7 @@ def run_varnn_pipeline(
                     candidate = tf.keras.Sequential([
                         tf.keras.layers.Flatten(),
                         tf.keras.layers.Dense(units, activation=activation),
-                        tf.keras.layers.Dense(len(model_columns)),
+                        tf.keras.layers.Dense(1),
                     ])
                     candidate.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=lr), loss="mse")
                     early_stopping = tf.keras.callbacks.EarlyStopping(
@@ -445,7 +451,7 @@ def run_varnn_pipeline(
         [
             tf.keras.layers.Flatten(),
             tf.keras.layers.Dense(best_units, activation=best_activation),
-            tf.keras.layers.Dense(len(model_columns)),
+            tf.keras.layers.Dense(1),
         ]
     )
     selection_model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=best_lr), loss="mse")
@@ -476,7 +482,7 @@ def run_varnn_pipeline(
         [
             tf.keras.layers.Flatten(),
             tf.keras.layers.Dense(best_units, activation=best_activation),
-            tf.keras.layers.Dense(len(model_columns)),
+            tf.keras.layers.Dense(1),
         ]
     )
     refit_model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=best_lr), loss="mse")

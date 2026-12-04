@@ -1,0 +1,46 @@
+{
+  "grid_label": "structurally_balanced_3x3_sensitivity_grid",
+  "order_grid": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "seasonal_order_grid": [
+    [
+      0,
+      0,
+      0,
+      12
+    ],
+    [
+      1,
+      0,
+      0,
+      12
+    ],
+    [
+      0,
+      1,
+      1,
+      12
+    ]
+  ],
+  "configuration_count": 9,
+  "validation_fits": 9,
+  "train_validation_refits": 9,
+  "elapsed_seconds": 85.4732201249999,
+  "test_mean_RMSE": 0.5608328708423919,
+  "test_mean_MAE": 0.4133588787015899
+}

@@ -1,0 +1,5 @@
+Variable,ADF level p,KPSS level p,Level decision,ADF diff1 p,KPSS diff1 p,Diff1 decision,Transform used,Decision basis,Likely I(2)?
+DPCERA3M086SBEA,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+RETAILx,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+HOUST,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+FEDFUNDS,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes

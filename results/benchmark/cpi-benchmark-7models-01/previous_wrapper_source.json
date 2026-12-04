@@ -1,0 +1,5 @@
+{
+  "source_run": "results/benchmark/cpi-benchmark-lr0003-5widths-5seeds-01",
+  "pipeline": "ardl_ffnn_no_vmd",
+  "configuration_id": "h24_tanh_lr0p0003"
+}

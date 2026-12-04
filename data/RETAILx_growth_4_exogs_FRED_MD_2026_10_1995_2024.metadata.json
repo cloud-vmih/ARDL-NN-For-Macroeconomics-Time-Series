@@ -1,0 +1,28 @@
+{
+  "source": "data/2026-10-MD.csv",
+  "source_sha256": "56df9d964f9c846c076a924bad81c3a8ba85f865805c8a564b10c2ffeaaeebfe",
+  "output": "data/RETAILx_growth_4_exogs_FRED_MD_2026_10_1995_2024.csv",
+  "output_sha256": "84ffa284ad46867527f887382be03823a4b4ed79b2126a79117d0dbae0f39e2c",
+  "target": "RETAILx_growth_mom_pct",
+  "features": [
+    "RPI_growth_mom_pct",
+    "PAYEMS_growth_mom_pct",
+    "UMCSENTx_diff1",
+    "CPIAUCSL_growth_mom_pct"
+  ],
+  "transformations": {
+    "RETAILx_growth_mom_pct": "100 * (log(RETAILx[t]) - log(RETAILx[t-1]))",
+    "RPI_growth_mom_pct": "100 * (log(RPI[t]) - log(RPI[t-1]))",
+    "PAYEMS_growth_mom_pct": "100 * (log(PAYEMS[t]) - log(PAYEMS[t-1]))",
+    "CPIAUCSL_growth_mom_pct": "100 * (log(CPIAUCSL[t]) - log(CPIAUCSL[t-1]))",
+    "UMCSENTx_diff1": "UMCSENTx[t] - UMCSENTx[t-1]"
+  },
+  "already_transformed": true,
+  "preprocessing_note": "All columns already transformed; do not difference or log again.",
+  "start": "1995-01-01",
+  "end": "2024-12-01",
+  "rows": 360,
+  "dropped_rows": 0,
+  "internal_missing_months": [],
+  "source_release_timing_verified": false
+}

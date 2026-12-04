@@ -1,0 +1,9 @@
+pipeline,split,n_dates,common_date_count,union_date_count,same_dates_for_all_models,start,end,configuration_id
+ardl,test,54,54,54,True,2020-07-01,2024-12-01,hqic
+ardl_ffnn_no_vmd,test,54,54,54,True,2020-07-01,2024-12-01,h64_tanh_lr0p003
+lstm,test,54,54,54,True,2020-07-01,2024-12-01,h64_tanh_lr0p001
+varnn,test,54,54,54,True,2020-07-01,2024-12-01,h32_tanh_lr0p003
+ardl,validation,55,55,55,True,2015-12-01,2020-06-01,hqic
+ardl_ffnn_no_vmd,validation,55,55,55,True,2015-12-01,2020-06-01,h64_tanh_lr0p003
+lstm,validation,55,55,55,True,2015-12-01,2020-06-01,h64_tanh_lr0p001
+varnn,validation,55,55,55,True,2015-12-01,2020-06-01,h32_tanh_lr0p003

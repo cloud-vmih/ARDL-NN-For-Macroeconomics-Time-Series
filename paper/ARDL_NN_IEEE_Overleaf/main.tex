@@ -1,0 +1,286 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url,cite,algorithmic}
+\graphicspath{{figures/}}
+
+\title{ARDL-Guided Lag Screening and Bounded Neural\\Search for Small-Sample Economic Forecasting}
+\author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Affiliation withheld for peer review}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lag selection determines both the information available to a neural forecaster and the dimension of its input representation. We study an autoregressive distributed lag (ARDL)-guided framework that ranks cumulative exogenous lag blocks using training-sample information criteria, constructs at most 16 combinations, and selects feedforward neural predictors by mean validation RMSE across five seeds. A fixed learning rate of 0.0003 and hidden widths of 8, 16, 24, 32, and 64 are evaluated on three monthly panels covering CPI inflation, housing starts, and unemployment. Input-sized hidden layers provide additional rank-1 and wrapper variants. On CPI, the validation-selected width-grid wrapper achieves test RMSE 0.5243 and MAE 0.3714, compared with SARIMAX RMSE 0.5488 and a matched rank-1 width-grid RMSE of 0.5405. On housing, the compact rank-1 model achieves the lowest test RMSE among the reported procedures, 7.8742, versus 8.8350 for SARIMAX and 14.2438 for persistence. On unemployment, the wrapper achieves RMSE 0.2313 versus 0.2376 for SARIMAX, while persistence remains stronger at 0.1502. These results support ARDL-guided neural forecasting under the evaluated conditions, while demonstrating that the value of wrapper search and hidden-layer sizing depends on the target series. Validation-selected, configuration-average, and best-observed test performance are reported as distinct quantities.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ARDL, lag selection, neural forecasting, macroeconomic time series, feedforward neural network, bounded wrapper search
+\end{IEEEkeywords}
+
+\section{Introduction}
+Multivariate economic forecasting requires decisions about which historical observations should enter a predictive model. Monetary aggregates, prices, production indicators, and interest rates can influence a target through different delays. A common lag window is simple to implement but imposes identical memory on heterogeneous variables. Searching every lag configuration instead raises estimation and validation costs, particularly when monthly training samples contain only a few hundred observations.
+
+An autoregressive distributed lag (ARDL) representation separates target persistence from distributed exogenous effects. Information criteria can rank these structures using training data \cite{pesaran2001bounds,stoica2004model}. However, a lag block preferred by a linear regression need not minimize the forecast error of a nonlinear network. This motivates a two-stage procedure: econometric screening restricts the candidate space, and neural validation evaluates a bounded set of representations. Its practical value depends on whether the additional search produces useful out-of-sample accuracy rather than only a lower validation score.
+
+This paper documents and evaluates such a framework, denoted ARDL--NN-W. Target lags are selected once, each exogenous variable receives an AIC-ranked list of cumulative lag blocks, and a staged constructor retains at most 16 combinations. A single-hidden-layer feedforward network maps each lag representation to the target forecast. The neural architecture is selected from five widths at a fixed learning rate, with the validation objective averaged across five seeds. Two complementary variants use either the rank-1 ARDL combination directly or a hidden width determined by the input dimension.
+
+The reported evaluation focuses on three monthly panels: CPI inflation, housing-start growth, and unemployment. This setting addresses three research questions: (RQ1) under which evaluated conditions does ARDL-guided neural forecasting improve predictive accuracy relative to the reported baselines; (RQ2) how does bounded wrapper search compare with rank-1 screening and input-sized hidden layers; and (RQ3) how sensitive are conclusions to architecture selection and temporal generalization? The analysis examines observed improvements on CPI and housing alongside the stronger persistence and short-window recurrent results on unemployment.
+
+The contributions are threefold. First, we provide a mathematical and algorithmic description of an implemented ARDL filter and bounded neural search, distinguishing lag selection from statistical--neural forecast combination. Second, we evaluate width-grid and input-sized variants using common within-dataset forecast origins and five-seed reporting. Third, we connect the accuracy findings to the selected lag structures and search budgets, while separating validation-selected results, averages over configurations, and descriptive best-test observations. No claim of universal or statistically significant superiority is made from the reported point estimates.
+
+\section{Related Work}
+\subsection{Econometric Lag Selection and Neural Inputs}
+ARDL models represent a target using its own past and distributed lags of explanatory variables. Their econometric foundations include analysis of level relationships \cite{pesaran2001bounds}; here, their role is predictive input screening rather than bounds testing or causal inference. Model-order information criteria trade likelihood fit against model dimension \cite{stoica2004model}. AIC-ranked structures are consequently a useful filter, but their ordering is specific to the fitted linear model and does not establish which representation is best for a nonlinear forecaster.
+
+Feedforward networks can represent nonlinear relationships between a target and explicitly constructed lagged inputs \cite{tang1993feedforward}. Statistical--neural integration can instead combine forecasts or model statistical residuals; Zhang's ARIMA--ANN framework is an example of residual-based integration \cite{zhang2003hybrid}. In the present method, neither ARDL predictions nor residuals enter the final forecast. ARDL supplies the lag representation, and the neural network alone produces the proposed prediction.
+
+\subsection{Filter--Wrapper Search and Temporal Evaluation}
+Combining statistical filters with neural wrappers is established in time-series feature selection \cite{crone2010feature}. Our contribution is the particular cumulative ARDL lag-block construction, its bounded evaluation, and the empirical comparison of lag and width policies on the archived economic panels. We therefore present the approach as an interpretable implementation and empirical study, rather than claiming that filter--wrapper selection itself is new.
+
+Recurrent networks provide a different representation of temporal dependence. LSTM processes ordered multivariate windows through recurrent state updates \cite{hochreiter1997lstm}; the feedforward comparators receive flattened lag vectors. SARIMAX supplies a statistical benchmark with autoregressive, moving-average, seasonal, and exogenous terms \cite{box2015time}. Persistence is retained because economic levels can be well predicted by their preceding observation.
+
+Temporal ordering matters for all these procedures. The validity of cross-validation for autoregressive prediction depends on assumptions about the data-generating process \cite{bergmeir2018cv}. We use chronological train, validation, and test periods and evaluate rolling one-step predictions. The housing panel draws on the FRED-MD database \cite{mccracken2016fredmd}, with transformations and sample periods recorded for each reported panel. Different target units are preserved; raw error magnitudes are compared within datasets.
+
+\section{Proposed Methodology}
+\subsection{Forecasting Representation}
+Let $y_t$ be the target and $x_{j,t}$ the $j$th exogenous variable, $j=1,\ldots,m$. The four-exogenous-variable panels use $m=4$. A specification $S=(L_y,q_1,\ldots,q_m)$ contains target lags $L_y$ and cumulative exogenous orders $q_j$. Its neural input is
+\begin{equation}
+ z_t(S)=\big[(y_{t-\ell})_{\ell\in L_y};
+ (x_{1,t-k})_{k=1}^{q_1};\ldots;(x_{m,t-k})_{k=1}^{q_m}\big],
+ \label{eq:input}
+\end{equation}
+with dimension $d(S)=|L_y|+\sum_jq_j$. Every lag is positive. The input for predicting month $t$ therefore uses observations dated at most $t-1$.
+
+Each series is scaled separately using training-sample minima and maxima:
+\begin{equation}
+ \widetilde v_t=2\frac{v_t-a_v}{b_v-a_v}-1,
+ \quad a_v=\min_{t\in\mathcal T_{tr}}v_t,\quad b_v=\max_{t\in\mathcal T_{tr}}v_t.
+\end{equation}
+These parameters remain fixed for validation, refitting, and test. Values outside the training range are not clipped. The scalar network is
+\begin{equation}
+ \widehat{\widetilde y}_t=b_2+\mathbf w_2^{\top}
+ \tanh(\mathbf W_1\widetilde z_t(S)+\mathbf b_1),
+ \label{eq:network}
+\end{equation}
+followed by inverse scaling to the target's original units. The hidden layer has $H$ units, and the final Dense layer has one linear output. For this architecture, the parameter count is $H[d(S)+2]+1$.
+
+\subsection{Training-Only ARDL Screening}
+The maximum target and exogenous orders are $P=Q=6$. A joint ARDL order search selects target lags on training data under AIC, after which lag one is forced. The resulting $L_y$ is held fixed during exogenous block screening. For each variable $j$ and order $q\in\{1,\ldots,Q\}$, the filter estimates
+\begin{equation}
+ y_t=\alpha+\sum_{\ell\in L_y}\phi_{\ell}y_{t-\ell}
+       +\sum_{k=1}^{q}\beta_{j,k}x_{j,t-k}+\varepsilon_{j,q,t}.
+ \label{eq:ardl}
+\end{equation}
+The candidate score is
+\begin{equation}
+ A_{j,q}=-2\log\widehat{\mathcal L}_{j,q}+2k_{j,q},
+\end{equation}
+where $k_{j,q}$ follows the fitted model's AIC parameter count. A common six-observation holdback supports comparison across orders. The three lowest-AIC orders form an ordered list $\mathcal Q_j$ for variable $j$.
+
+This filter ranks cumulative blocks, not isolated individual lag coefficients. It also differs from variable selection: all four panel inputs remain present, while the block length changes. The target and exogenous preprocessing decisions precede this lag search and use training information or fixed dataset definitions.
+
+\subsection{Bounded Lag-Combination Construction}
+With three retained orders per variable, the candidate product is
+\begin{equation}
+ \Omega=\mathcal Q_1\times\cdots\times\mathcal Q_m,
+ \qquad |\Omega|=3^4=81.
+\end{equation}
+The constructor ranks combinations by $C(\boldsymbol q)=\sum_j A_{j,q_j}$. This sum is a screening heuristic over separately fitted regressions; it is not the likelihood or AIC of a joint multivariate model.
+
+The staged rule first inserts the all-rank-1 combination. It then adds the at most $m(3-1)=8$ one-variable perturbations of this baseline. Remaining positions are filled by the lowest-scoring unused combinations until the budget $B=16$ is reached. The implementation enumerates and sorts the 81 scores, but trains networks for only the retained combinations. Thus, the budget bounds the expensive neural evaluation rather than avoiding Cartesian enumeration altogether.
+
+\subsection{Width Policies and Validation Objective}
+The main wrapper, ARDL--NN-W, evaluates $H\in\{8,16,24,32,64\}$ at learning rate 0.0003. For each width, the lag combination is chosen by
+\begin{equation}
+ S_H^{*}=\arg\min_{S\in\mathcal C}\frac{1}{R}
+ \sum_{r\in\mathcal R}\operatorname{RMSE}_{val}(S,H,r),
+ \label{eq:selection}
+\end{equation}
+where $\mathcal R=\{7,42,123,2024,2025\}$ and $R=5$. The width is selected using the same mean validation RMSE after its lag search. The training objective is MSE of the scaled target only.
+
+Two input-sized variants separate explicit architecture search from a deterministic width rule. ARDL--NN-R1 uses the all-rank-1 specification and $H=d(S)$. ARDL--NN-WD evaluates all retained combinations, each once per seed with its own $H(S)=d(S)$, and applies the same validation criterion. Different combinations can have equal input dimensions and therefore equal hidden widths. These procedures share the same scalar network, scaling, learning rate, and seeds. A separate CPI rank-1 width-grid run retains the five-width search and serves as a procedure-level ablation.
+
+\subsection{Training, Refitting, and Search Budget}
+Dense models use Adam, batch size 32, and at most 100 epochs, with shuffled training examples. External-validation early stopping uses patience 12 and minimum improvement $10^{-5}$, restoring the selected weights. A seed-specific best epoch is recorded. Fresh networks are then fitted on train plus validation for this epoch count with frozen scalers. Test parameters remain fixed; each forecast uses the observed lagged history at its origin. Shuffling training examples does not change the chronological boundaries or the lag contents of an example.
+
+Algorithm~\ref{fig:algorithm} gives the complete procedure. For $G$ widths, $R$ seeds, and $B$ retained lag sets, selection requires $BGR$ neural fits. Archived width-grid runs refit each width's winning lag set for all seeds, so the total is $BGR+GR$. For $B=16$, $G=5$, and $R=5$, ARDL--NN-W requires 425 fits. The input-sized wrapper requires $BR+R=85$, and input-sized rank-1 requires $2R=10$. A rank-1 five-width procedure requires 50 fits. These are fit counts; they do not imply equal wall-clock cost per fit.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.98\columnwidth}
+\footnotesize
+\textbf{Algorithm 1: ARDL-guided neural search}
+\begin{algorithmic}[1]
+\REQUIRE Chronological $D_{tr},D_v,D_{te}$, lag bounds $P,Q$, budget $B$, seeds $\mathcal R$, width policy
+\STATE Fit preprocessing and scaling on $D_{tr}$
+\STATE Select target lags $L_y$ using training ARDL AIC; include lag 1
+\FOR{each exogenous variable $j$}
+  \STATE Fit Eq.~\eqref{eq:ardl} for $q=1,\ldots,Q$
+  \STATE Retain three lowest-AIC orders as $\mathcal Q_j$
+\ENDFOR
+\STATE Insert rank-1 and one-variable perturbations into $\mathcal C$
+\STATE Fill $\mathcal C$ by increasing $C(\boldsymbol q)$ up to $B$
+\FOR{each admissible $(S,H)$ under the width policy}
+  \FOR{each seed $r\in\mathcal R$}
+    \STATE Fit on $D_{tr}$ with external-validation stopping
+    \STATE Store validation RMSE and selected epoch
+  \ENDFOR
+\ENDFOR
+\STATE Select $(S^{*},H^{*})$ by mean validation RMSE
+\FOR{each seed $r\in\mathcal R$}
+  \STATE Fresh refit on $D_{tr}\cup D_v$ for its selected epoch
+  \STATE Predict $D_{te}$ one step at a time from observed history
+\ENDFOR
+\RETURN Per-seed forecasts, selected lags, and evaluation metrics
+\end{algorithmic}
+\end{minipage}
+\caption{Width-grid and input-sized variants share the same filter and validation objective.}
+\label{fig:algorithm}
+\end{figure}
+
+\section{Experimental Setup}
+\subsection{Datasets and Target Definitions}
+Table~\ref{tab:datasets} summarizes the three reported monthly panels, each with one target and four exogenous series. CPI inflation uses the monthly percentage-change target supplied by its panel. Housing-start growth uses $100\Delta\log P_t$, while unemployment is forecast in percentage-point levels. These units are preserved when computing errors.
+
+\begin{table*}[t]
+\caption{Executed Dataset Panels and Chronological Splits}
+\label{tab:datasets}\centering\scriptsize
+\begin{tabular}{lp{3.9cm}lrl}\toprule
+Dataset/target & Four exogenous inputs & Sample & Train/val./test & Test interval\\\midrule
+CPI inflation & Broad money, WTI, policy rate, USD/VND & 1995--2024 & 251/55/54 & 2020-07--2024-12\\
+Housing-start growth & Permit growth, 10-year Treasury yield, real-income growth, unemployment & 1995--2024 & 251/55/54 & 2020-07--2024-12\\
+Unemployment rate & Manufacturing hours, payrolls, CPI index, industrial production & 2000-01--2025-09 & 216/46/47 & 2021-11--2025-09\\\bottomrule
+\end{tabular}
+\end{table*}
+
+The housing panel uses the archived October 2026 FRED-MD source file, its associated panel definition, and recorded transformations \cite{mccracken2016fredmd}; its prepared series retain their supplied transformations. In unemployment, exogenous level/difference decisions are based on training ADF and KPSS screening. Targets are not automatically differenced again. In the CPI panel, broad money, WTI, and USD/VND are first-differenced while inflation and the policy rate remain in levels. All published forecasts use exogenous lags of at least one month. The archived files provide revised-data historical evaluation, not a verified real-time release-vintage simulation.
+
+Raw periods are split chronologically near 70/15/15. For a 360-month panel, the executed boundaries are 251/55/54; we use those recorded dates rather than recomputing a different split. A first-difference prefix is removed where specified, followed by a six-month common dense-model holdback. This yields 244 selection and 299 refit examples for CPI, 245/300 for the already-prepared housing panel, and 209/255 for unemployment. Within each dataset, all reported methods predict identical validation and test dates.
+
+\subsection{Comparators and Recorded Configurations}
+Table~\ref{tab:models} defines the abbreviations used throughout the results. VAR--NN-D selects a shared order using training \texttt{VAR.select\_order(maxlags=6)} under AIC, with a minimum usable lag of one. It flattens the same five series over this order and sets hidden width to $5p$. In the current experiments, it has one target output and target-only scaled MSE, matching the loss scope of the ARDL networks.
+
+\begin{table}[t]
+\caption{Reported Model Procedures}\label{tab:models}\centering\scriptsize
+\begin{tabular}{lp{5.1cm}}\toprule
+Label & Executed procedure\\\midrule
+ARDL--NN-W & Up to 16 lag sets; widths $8,16,24,32,64$\\
+ARDL--NN-R1 & One ARDL rank-1 lag set; hidden width $d(S)$\\
+ARDL--NN-WD & Up to 16 lag sets; candidate-specific width $d(S)$\\
+VAR--NN-D & Shared VAR-AIC lag; width $5p$; scalar target output\\
+LSTM-10 & Two LSTM layers (8,21 units); lookback 10; sigmoid\\
+SARIMAX & Fifteen order pairs; converged validation-RMSE selection\\
+Naive & Previous observed target value\\\bottomrule
+\end{tabular}
+\end{table}
+
+The common recurrent configuration, LSTM-10, uses 8 and 21 units, dropout 0.2 and 0.4, sigmoid activation, SGD with learning rate 0.1, and 100 epochs without early stopping. It is a fixed supplied baseline, rather than a member of the dense width grid. Only fully observed ten-month windows are used in fitting; shared date alignment does not introduce padded training examples. It is refitted for 100 epochs before test prediction. Additional archived LSTM architectures are reported separately in the sensitivity analysis rather than silently replaced according to test performance.
+
+SARIMAX searches five orders $(1,0,0)$, $(2,0,0)$, $(0,1,1)$, $(1,1,0)$, and $(1,1,1)$ crossed with seasonal orders $(0,0,0,12)$, $(1,0,0,12)$, and $(0,1,1,12)$. It uses exogenous lag one, an intercept, and up to 100 optimizer iterations. Only converged validation fits are eligible; the selected model is refitted on train plus validation. Test forecasts append observed outcomes to the state without re-estimating parameters. Persistence predicts $\hat y_t=y_{t-1}$.
+
+\subsection{Reporting and Evidence Traceability}
+The main comparison selects each procedure by mean validation RMSE across its five neural seeds, then reports mean test metrics and sample SD across those seeds. Deterministic SARIMAX and persistence each contribute one result. Test MSE, RMSE, and MAE are calculated in original target units:
+\begin{equation}
+ \begin{aligned}
+ \operatorname{MSE}&=\frac{1}{T}\sum_t e_t^2,\qquad
+ \operatorname{RMSE}=\sqrt{\operatorname{MSE}},\\
+ \operatorname{MAE}&=\frac{1}{T}\sum_t|e_t|,
+ \end{aligned}
+\end{equation}
+where $e_t=y_t-\hat y_t$. Mean MSE and mean RMSE are aggregated separately; squaring mean RMSE would not recover mean MSE. A second summary weights the five ARDL--NN-W widths equally after averaging seeds within each width. This configuration-average result is distinct from the validation-selected predictor and from the minimum test error observed retrospectively.
+
+The source-to-table mapping retains run identifiers, selected configurations, and file hashes. CPI uses explicitly identified runs for its width-grid wrapper and fixed recurrent baseline. Forecast dates and actual values were checked before aggregation across runs. All 21 main model--dataset entries were checked against their per-seed forecasts. Only the seven procedures in Table~\ref{tab:models} enter the main result tables.
+
+\section{Results and Discussion}
+\subsection{Validation-Selected Accuracy Across Datasets}
+Tables~\ref{tab:rmse}--\ref{tab:mse} report test RMSE, MAE, and MSE for every evaluated panel and procedure. Bold entries in the RMSE and MAE tables identify the lowest observed row value. Table~\ref{tab:validation} supplies the corresponding selection scores, so the model selected before test evaluation can be verified directly.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Test RMSE of Validation-Selected Procedures; Lower Is Better}\label{tab:rmse}
+\input{tables/selected_rmse.tex}
+\end{table*}
+\begin{table*}[t]\centering\scriptsize
+\caption{Test MAE of the Same Validation-Selected Procedures}\label{tab:mae}
+\input{tables/selected_mae.tex}
+\end{table*}
+\begin{table*}[t]\centering\scriptsize
+\caption{Test MSE Averaged Across Seeds Separately From RMSE}\label{tab:mse}
+\input{tables/selected_mse.tex}
+\end{table*}
+
+On CPI, ARDL--NN-W achieves RMSE 0.5243 and MAE 0.3714, the lowest values in the seven-procedure comparison. Relative RMSE reductions are 4.47\% against SARIMAX (0.5488), 8.68\% against VAR--NN-D (0.5741), and 38.58\% against persistence (0.8536). The five-seed SD is 0.0382. This result supports variable-specific lag screening coupled with target-focused neural validation for this inflation panel. It does not establish the same ranking against every archived baseline; the stronger short-window LSTM and linear ARDL references are retained below.
+
+Housing provides complementary evidence for compact ARDL-guided inputs. ARDL--NN-R1 obtains RMSE 7.8742 and MAE 5.7363, improving RMSE by 10.88\% over SARIMAX, 5.86\% over LSTM-10, and 44.72\% over persistence. The width-grid wrapper is also competitive at 8.1777, below LSTM-10 (8.3644), SARIMAX (8.8350), and VAR--NN-D (9.0882). Here the best reported procedure uses a training-ranked lag set without neural lag-combination search.
+
+Unemployment identifies the boundaries of these advantages. ARDL--NN-W reaches RMSE 0.2313, slightly below SARIMAX (0.2376), while persistence achieves the lowest error at 0.1502. The wrapper also improves on the input-sized rank-1 and wrapper variants, both at 0.4303, but does not outperform every archived recurrent configuration. These outcomes support a conditional advantage rather than a single model ranking across the three economic targets.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.94\textwidth]{multidataset_relative_rmse.pdf}
+\caption{Validation-selected test RMSE divided by persistence RMSE within each dataset. Values below one indicate improvement over persistence. The plotted ratios support within-dataset comparison and do not pool raw errors with different units.}
+\label{fig:relative}
+\end{figure*}
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Mean Validation RMSE Used to Select Each Reported Procedure}\label{tab:validation}
+\input{tables/validation_rmse.tex}
+\end{table*}
+
+\subsection{Lag Representation, Width, and Search Cost}
+The CPI rank-1 specification contains target lags 1--6, broad-money lags 1--2, WTI lag 1, policy-rate lags 1--3, and USD/VND lags 1--5. It therefore supplies 17 inputs. In contrast, the input-sized wrapper selects target lags 1--6 with broad money 1--2, WTI 1--2, policy rate 1--3, and USD/VND 1--2, producing 15 inputs and 15 hidden units. The width-grid winner also has 15 inputs, but allocates three lags to broad money and one to WTI, with 24 hidden units. Equal input dimensions therefore need not imply equal temporal representations or neural architectures. Each retained block remains interpretable, even though the downstream mapping is nonlinear.
+
+The CPI ablation in Table~\ref{tab:ablation} compares the two lag policies under both width policies. The width-grid wrapper improves test RMSE from 0.5405 for the width-grid rank-1 procedure to 0.5243, a 2.99\% reduction. Under input-sized widths, the wrapper improves from 0.5922 to 0.5549, or 6.30\%. These are procedure-level comparisons: the selected lag structure and hidden width can change together. They do not isolate a causal effect of a single lag. The width-grid wrapper also has higher seed SD than its rank-1 grid counterpart, so the mean gain is accompanied by greater initialization sensitivity.
+
+\begin{table}[t]\centering\scriptsize
+\caption{CPI Lag/Width Ablation: Mean RMSE, Seed SD, and Total Neural Fits}\label{tab:ablation}
+\input{tables/cpi_ablation.tex}
+\end{table}
+
+For CPI, the input-sized wrapper reduces the fit budget from 425 to 85, an 80\% reduction relative to width-grid wrapper evaluation. Its test RMSE increases from 0.5243 to 0.5549, quantifying the observed accuracy--search trade-off. Rank-1 reduces the input-sized procedure to ten fits. Housing illustrates why this cheapest procedure remains relevant: its 14-input rank-1 network outperforms the broader searches. In unemployment, the input-sized wrapper selects the same 18-input structure as rank-1 and reproduces its mean result; additional candidates need not produce a different final predictor.
+
+\subsection{Configuration Averages and Seed Sensitivity}
+Table~\ref{tab:grid} reports configuration-average RMSE. Only ARDL--NN-W averages five widths in this main seven-procedure design; the other columns retain their fixed or validation-selected procedure. These unequal search distributions are identified explicitly, and the table is used to describe width sensitivity rather than to claim equal-budget superiority. The CPI wrapper mean is 0.5332 across its five widths, compared with 0.5243 for its validation-selected width. On housing, the corresponding mean is 8.1668, compared with 8.1777 for the selected 64-unit network. Thus, selection and grid averaging need not have the same test ordering.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Configuration-Average Test RMSE: ARDL--NN-W Averages Five Widths; Other Columns Use Their Single Reported Procedure}\label{tab:grid}
+\input{tables/grid_rmse.tex}
+\end{table*}
+
+Figure~\ref{fig:width} plots mean RMSE and one seed SD for the CPI and housing width grids. It distinguishes variability across random initializations from variability across architectures. CPI selects 24 units, whereas housing selects 64; the preferred width is consequently dataset-dependent. The selected CPI model's validation RMSE is 0.5110, while housing's is 7.9909. Neither the units nor the validation magnitudes should be transferred mechanically between targets.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{width_sensitivity.pdf}
+\caption{ARDL--NN-W width sensitivity on CPI and housing. Error bars are one SD across five seeds, not prediction intervals.}
+\label{fig:width}
+\end{figure}
+
+Best-observed test configurations remain descriptive. The width-grid archive permits inspection of every width, but the reported representative always minimizes mean validation RMSE. The earlier nine-setting CPI experiment, which also varied learning rate, had a grid-average RMSE of 0.5302 and a best-observed test RMSE of 0.5122; its validation-selected result was 0.5916. Those values belong to a different experimental plan and are not substituted into the present fixed-learning-rate tables. This distinction preserves the interpretation of both the earlier and current evidence.
+
+\subsection{Recurrent Architecture Sensitivity}
+Table~\ref{tab:alternatives} preserves additional completed baselines. LSTM-6 is the earlier single-layer tanh model selected among five widths using Adam at learning rate 0.0003, six-month inputs, and external-validation early stopping. LSTM-24 uses two 128-unit tanh layers, dropout 0.2, a 24-month window, Adam at 0.0003, and 100 fixed epochs. These architectures were executed in separate experiments; we report their validation-selected outcomes independently rather than choosing the lowest test value across runs.
+
+\begin{table*}[t]\centering\scriptsize
+\caption{Additional Executed Baselines, Reported Separately From the Main Seven-Procedure Comparison}\label{tab:alternatives}
+\input{tables/alternative_baselines.tex}
+\end{table*}
+
+On CPI, LSTM-6 attains RMSE 0.5282, much closer to ARDL--NN-W's 0.5243 than LSTM-10's 0.5837. The observed wrapper improvement over this stronger recurrent reference is only 0.74\%, with overlapping seed variability. The target-only VAR--NN width-grid reference reaches 0.5490, also better than its input-sized counterpart. The earlier validation-selected linear ARDL-HQIC baseline reaches RMSE 0.5211 and MAE 0.3813 on the same CPI test dates: it slightly improves on the current wrapper's RMSE, while the wrapper has lower MAE. Hence the CPI result does not establish superiority over every archived statistical baseline. On unemployment, LSTM-6 reaches 0.2254 and improves on ARDL--NN-W, whereas LSTM-10 reaches 2.2308. These differences show that conclusions must identify the baseline architecture and training policy rather than attribute all recurrent results to one generic ``LSTM'' model.
+
+\subsection{Forecast Behavior and Scope of the Findings}
+Figure~\ref{fig:forecasts} displays mean predictions over the five seeds for CPI and housing alongside actual values. The selected neural forecasts use observed lagged inputs at every test origin; they are rolling one-step predictions rather than a recursive forecast of the entire test interval from a single initial date. Displaying mean predictions makes the trajectories readable, but the tables use means of seed-wise metrics, not metrics of an ensemble forecast.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.88\textwidth]{selected_multidataset_forecasts.pdf}
+\caption{CPI and housing test trajectories for selected procedures. Neural lines average forecasts across seeds; all tabulated metrics are calculated per seed before aggregation.}
+\label{fig:forecasts}
+\end{figure*}
+
+The reported experiments provide revised-data historical evidence on three selected economic forecasting tasks. The panels contain related macroeconomic inputs and overlapping calendar periods, so they are not independent replications. Target units, persistence, and test regimes differ; raw RMSE is therefore not averaged across datasets. Training preprocessing and selection use the designated historical blocks, while archived datasets and subsequent experimental designs were inspected during the research process. Accordingly, the improvements are scoped to the three reported panels, procedures, and periods, and no new significance claim is inferred from these tables. Release-vintage availability and equal computational budgets across model families are not established by this comparison.
+
+\section{Conclusion}
+The evaluated framework combines training-only ARDL lag-block ranking, bounded neural wrapper selection, and scalar feedforward forecasting. Its strongest recorded evidence is dataset-specific: the width-grid wrapper attains CPI RMSE 0.5243 and the input-sized rank-1 procedure attains housing RMSE 7.8742, both improving on SARIMAX and persistence in those panels. The historical ARDL-HQIC comparator retains a small CPI RMSE advantage, while the wrapper has lower MAE. CPI ablations also show gains from wrapper evaluation under both width policies, at a substantially higher fit budget.
+
+The three-dataset results place these strengths in context. Persistence remains strongest on unemployment, and the archived short-window LSTM also improves on the wrapper there. Additional recurrent architectures narrow some CPI comparisons. ARDL-guided lag representations are therefore useful and interpretable components of economic neural forecasting under the investigated conditions, while architecture sizing and temporal validation remain consequential parts of the forecasting procedure.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

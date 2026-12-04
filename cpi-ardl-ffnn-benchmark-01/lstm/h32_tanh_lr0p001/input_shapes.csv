@@ -1,0 +1,5 @@
+split,n_rows,n_features,n_outputs,lookback,input_shape,pipeline,configuration_id
+train,244,30,1,6,"(6, 5)",lstm,h32_tanh_lr0p001
+validation,55,30,1,6,"(6, 5)",lstm,h32_tanh_lr0p001
+test,54,30,1,6,"(6, 5)",lstm,h32_tanh_lr0p001
+refit,299,30,1,6,"(6, 5)",lstm,h32_tanh_lr0p001

@@ -1,0 +1,2 @@
+selection_scope,selection_library,criterion,criterion_value,trend,causal,target_lags,exogenous_lags,max_target_lag,max_exogenous_lag,nobs
+train_only,statsmodels.tsa.ardl.ardl_select_order,aic,576.0292903535142,c,True,"(1, 2, 3, 4, 5, 6)","{'broad_money': [1, 2], 'gold': [1], 'policy_rate': [1], 'USDVND': [1, 2]}",6,2,244

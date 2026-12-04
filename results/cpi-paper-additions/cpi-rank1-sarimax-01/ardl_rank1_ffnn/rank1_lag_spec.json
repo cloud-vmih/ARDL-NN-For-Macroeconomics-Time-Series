@@ -1,0 +1,32 @@
+{
+  "label": "target:[1, 2, 3, 4, 5, 6] | broad_money:[1, 2], wti:[1], policy_rate:[1, 2, 3], USDVND:[1, 2, 3, 4, 5]",
+  "target_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "exog_lags": {
+    "broad_money": [
+      1,
+      2
+    ],
+    "wti": [
+      1
+    ],
+    "policy_rate": [
+      1,
+      2,
+      3
+    ],
+    "USDVND": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

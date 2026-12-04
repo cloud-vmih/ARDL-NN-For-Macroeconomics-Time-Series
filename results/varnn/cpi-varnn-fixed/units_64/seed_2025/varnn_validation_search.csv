@@ -1,0 +1,2 @@
+hidden_units,activation,learning_rate,Val RMSE,selected
+64,tanh,0.001,,True

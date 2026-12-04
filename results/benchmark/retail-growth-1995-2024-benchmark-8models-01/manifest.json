@@ -1,0 +1,118 @@
+{
+  "status": "success",
+  "models": [
+    "ardl_ffnn_no_vmd",
+    "ardlnn_nodes_from_lags",
+    "ardlnn_wrapper_nodes_from_lags",
+    "varnn_nodes_from_input",
+    "lstm",
+    "gru",
+    "sarimax",
+    "naive_last_observation"
+  ],
+  "hidden_units": [
+    8,
+    16,
+    24,
+    32,
+    64
+  ],
+  "learning_rate": 0.0003,
+  "seeds": [
+    7,
+    42,
+    123,
+    2024,
+    2025
+  ],
+  "dataset_profile": "retail-growth",
+  "target": "RETAILx_growth_mom_pct",
+  "features": [
+    "RPI_growth_mom_pct",
+    "PAYEMS_growth_mom_pct",
+    "UMCSENTx_diff1",
+    "CPIAUCSL_growth_mom_pct"
+  ],
+  "raw_split": [
+    251,
+    55,
+    54
+  ],
+  "transforms": {
+    "RETAILx_growth_mom_pct": "level",
+    "RPI_growth_mom_pct": "level",
+    "PAYEMS_growth_mom_pct": "level",
+    "UMCSENTx_diff1": "level",
+    "CPIAUCSL_growth_mom_pct": "level"
+  },
+  "data_sha256": "84ffa284ad46867527f887382be03823a4b4ed79b2126a79117d0dbae0f39e2c",
+  "epochs": 100,
+  "batch_size": 32,
+  "patience": 12,
+  "min_delta": 1e-05,
+  "scaler": "train-only frozen MinMax [-1,1]",
+  "shuffle": true,
+  "forecast_protocol": "rolling_one_step_observed_history",
+  "varnn_output_dimension": 1,
+  "varnn_loss_scope": "scaled_target_only",
+  "recurrent_config": {
+    "lstm_units": [
+      8,
+      21
+    ],
+    "gru_units": [
+      10,
+      75
+    ],
+    "lstm_dropout": [
+      0.2,
+      0.4
+    ],
+    "gru_dropout": [
+      0.4,
+      0.4
+    ],
+    "activation": "sigmoid",
+    "optimizer": "SGD",
+    "learning_rate": 0.1,
+    "lookback": 10,
+    "epochs": 100,
+    "batch_size": 32,
+    "early_stopping": false,
+    "parameter_source": "user_supplied_fixed_configuration"
+  },
+  "recurrent_preset": "sigmoid-sgd-window10",
+  "runtime": {
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.14.1",
+    "tensorflow_built_with_cuda": true,
+    "cuda_version": "12.5.1",
+    "cudnn_version": "9",
+    "requested_device": "auto",
+    "selected_device": "/CPU:0",
+    "physical_gpu_count": 0,
+    "selected_gpu_name": null,
+    "deterministic_ops": true,
+    "memory_growth": true
+  },
+  "var_order": 2,
+  "lag_spec_count": 16,
+  "var_lag_selection_method": "statsmodels_VAR_select_order",
+  "var_lag_criterion": "aic",
+  "var_maxlags": 6,
+  "var_min_lag_used": 1,
+  "varnn_nodes_from_input": false,
+  "varnn_effective_hidden_units": [
+    8,
+    16,
+    24,
+    32,
+    64
+  ],
+  "ardlnn_lag_selection": "train_only_ARDL_AIC_rank1",
+  "ardlnn_lag_spec": "target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2]",
+  "ardlnn_effective_hidden_units": 12,
+  "ardlnn_wrapper_node_rule": "hidden_units_equals_candidate_input_dimension",
+  "ardlnn_wrapper_selected_lag_spec": "target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5, 6], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2, 3, 4, 5]",
+  "ardlnn_wrapper_effective_hidden_units": 16
+}

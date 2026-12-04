@@ -1,0 +1,17 @@
+pipeline,configuration_id,phase,term,coefficient
+ardl,hqic,selection,const,0.3199307596867791
+ardl,hqic,selection,cpi_mom_inflation.L1,-0.2439685947930798
+ardl,hqic,selection,cpi_mom_inflation.L2,-0.23894458110888023
+ardl,hqic,selection,broad_money.L1,0.046010851215848275
+ardl,hqic,selection,broad_money.L2,0.5515693251864271
+ardl,hqic,selection,policy_rate.L1,-0.0352938703522753
+ardl,hqic,selection,policy_rate.L2,-0.21885843915341952
+ardl,hqic,selection,policy_rate.L3,0.22011038741109626
+ardl,hqic,refit,const,0.2605678513206684
+ardl,hqic,refit,cpi_mom_inflation.L1,-0.21036865024339704
+ardl,hqic,refit,cpi_mom_inflation.L2,-0.22788742992382902
+ardl,hqic,refit,broad_money.L1,0.03072854523820683
+ardl,hqic,refit,broad_money.L2,0.5339684351132775
+ardl,hqic,refit,policy_rate.L1,-0.024836384362463063
+ardl,hqic,refit,policy_rate.L2,-0.23799004381294675
+ardl,hqic,refit,policy_rate.L3,0.23384470738959817

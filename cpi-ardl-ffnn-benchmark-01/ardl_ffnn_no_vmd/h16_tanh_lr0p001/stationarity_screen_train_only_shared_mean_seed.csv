@@ -1,0 +1,6 @@
+Variable,ADF level p,KPSS level p,Level decision,ADF diff1 p,KPSS diff1 p,Diff1 decision,Transform used,Decision basis,Likely I(2)?,pipeline,configuration_id
+cpi_mom_inflation,7.296899888286647e-06,0.1,Stationary,2.903423772251405e-25,0.1,Stationary,level,train_only,No,ardl_ffnn_no_vmd,h16_tanh_lr0p001
+broad_money,0.666653252600617,0.01,Non-stationary,0.001611679529521,0.1,Stationary,diff1,train_only,No,ardl_ffnn_no_vmd,h16_tanh_lr0p001
+wti,0.4006641169469616,0.01,Non-stationary,1.0285166454563488e-11,0.1,Stationary,diff1,train_only,No,ardl_ffnn_no_vmd,h16_tanh_lr0p001
+policy_rate,0.0340733315986479,0.1,Stationary,2.96011524574782e-09,0.1,Stationary,level,train_only,No,ardl_ffnn_no_vmd,h16_tanh_lr0p001
+USDVND,0.917928048287194,0.01,Non-stationary,0.05949554581342,0.1,Mixed/unclear,diff1,train_only,Yes,ardl_ffnn_no_vmd,h16_tanh_lr0p001

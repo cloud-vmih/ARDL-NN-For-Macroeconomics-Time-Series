@@ -1,0 +1,8 @@
+lag,aic,bic,hqic,fpe,selected_by,selected_lag_used,lag_selection_mode,native_selected_by,native_selected_lag_used,native_aic_selected_lag,admissible_for_selection,selected,pipeline,configuration_id
+0,12.687168980935402,12.75883226424059,12.716030992882937,323569.50091816793,,6,aic_admissible_1_to_6,,6,6,False,False,varnn,h32_tanh_lr0p001
+1,9.36193115291541,9.79191085274654,9.535103224600608,11637.41636088613,,6,aic_admissible_1_to_6,"bic,hqic",6,6,True,False,varnn,h32_tanh_lr0p001
+2,9.246050757513675,10.034346873870753,9.56353288893654,10366.72610771703,,6,aic_admissible_1_to_6,,6,6,True,False,varnn,h32_tanh_lr0p001
+3,9.234953416657216,10.381565949540231,9.696745607817746,10258.846874866666,,6,aic_admissible_1_to_6,,6,6,True,False,varnn,h32_tanh_lr0p001
+4,9.311519499456711,10.816448448865671,9.917621750354908,11088.391556932207,,6,aic_admissible_1_to_6,,6,6,True,False,varnn,h32_tanh_lr0p001
+5,9.359016532190097,11.222261898125,10.10942884282596,11650.183882148878,,6,aic_admissible_1_to_6,,6,6,True,False,varnn,h32_tanh_lr0p001
+6,9.223830595961694,11.44539237842254,10.118552966335224,10206.024400991402,aic,6,aic_admissible_1_to_6,"aic,fpe",6,6,True,True,varnn,h32_tanh_lr0p001

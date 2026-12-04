@@ -1,0 +1,206 @@
+{
+  "run_id": "cpi-ardl-baseline-03",
+  "pipeline": "ardl",
+  "dataset": "/home/hgiang/ARDL-NN-For-Macroeconomics-Time-Series/cpi_forecast_selected_variables.csv",
+  "status": "success",
+  "error": null,
+  "forecast_protocol": "rolling_one_step",
+  "config_hash": "ccf2fd14",
+  "config": {
+    "data": {
+      "date_col": "date",
+      "target": "cpi_mom_inflation",
+      "features": [
+        "broad_money",
+        "ppi_qoq",
+        "wti",
+        "gold",
+        "policy_rate",
+        "VNINDEX",
+        "NIKKEI225",
+        "USDVND"
+      ],
+      "freq": "MS",
+      "log_transform": false,
+      "missing_period_policy": "raise",
+      "missing_value_policy": "raise"
+    },
+    "vmd": {
+      "modes": 3,
+      "backend": "sktime",
+      "alpha": 2000.0,
+      "tau": 0.0,
+      "dc": false,
+      "init": 1,
+      "tolerance": 1e-07,
+      "max_iterations": 500
+    },
+    "ardl": {
+      "max_target_lag": 6,
+      "max_exog_lag": 2,
+      "top_n": 3,
+      "ic": "aic",
+      "trend": "c",
+      "causal": true,
+      "target_lag_strategy": "ardl_select_order",
+      "fixed_target_lags": [
+        1,
+        12
+      ],
+      "target_lag_top_n": 2,
+      "force_target_lag_1": true,
+      "target_lag_preset": "acf_pacf",
+      "target_lag_candidates": [],
+      "target_lag_acf_pacf_top_n": 3,
+      "target_lag_acf_pacf_max_lags_per_set": 3,
+      "lag_spec_strategy": "staged",
+      "max_lag_specs": 16,
+      "selection_failure_policy": "raise",
+      "exog_lag_strategy": "ardl_screen",
+      "fixed_exog_lags": [
+        1
+      ]
+    },
+    "ffnn": {
+      "hidden_layer_candidates": [
+        1,
+        2,
+        3
+      ],
+      "hidden_width_multipliers": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "hidden_units_candidates": [],
+      "alpha_grid": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1
+      ],
+      "seed_grid": [
+        7
+      ],
+      "activation": "tanh",
+      "activation_grid": [
+        "tanh"
+      ],
+      "learning_rate_init": 0.001,
+      "learning_rate_grid": [
+        0.001
+      ],
+      "max_iter": 500,
+      "min_train": 30,
+      "min_val": 8,
+      "min_test": 8,
+      "search_strategy": "staged_halving",
+      "fast_hidden_units": null,
+      "fast_hidden_layers": 1,
+      "fast_hidden_width_multiplier": 1.0,
+      "fast_alpha": 0.001,
+      "fast_max_iter": 150,
+      "top_k_lag_specs": 4,
+      "top_component_candidates": 3,
+      "lag_screen_folds": 3,
+      "lag_screen_validation_size": 12,
+      "lag_screen_learning_rate_grid": [
+        0.001
+      ],
+      "lag_screen_selection_rule": "one_standard_error",
+      "final_selection_scale": "level",
+      "scaler": "standard",
+      "batch_size": 16,
+      "validation_fraction": 0.2,
+      "early_stopping_patience": 15,
+      "reduce_lr_patience": 6,
+      "reduce_lr_factor": 0.5,
+      "min_learning_rate": 1e-05,
+      "dropout_rate": 0.0
+    },
+    "hard_ffnn": {
+      "policy_version": "frequency_lag_balanced_v1",
+      "low_frequency_max": 0.125,
+      "mid_frequency_max": 0.25,
+      "high_entropy_min": 0.7,
+      "irregular_roughness_min": 1.5,
+      "irregular_entropy_min": 0.65,
+      "heavy_input_ratio": 0.2,
+      "heavy_width_scale": 0.75,
+      "min_width": 4,
+      "max_width": 32,
+      "alpha_levels": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1
+      ],
+      "top_component_candidates": 3
+    },
+    "diagnostics": {
+      "lags": 12,
+      "granger_maxlag": 2,
+      "alpha": 0.05
+    },
+    "stationarity": {
+      "enabled": true,
+      "alpha": 0.05,
+      "min_obs": 12
+    },
+    "tensorflow": {
+      "device": "auto",
+      "gpu_index": 0,
+      "deterministic_ops": true,
+      "memory_growth": true,
+      "run_eagerly": false
+    },
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "output_dir": "/home/hgiang/ARDL-NN-For-Macroeconomics-Time-Series/results/ardl/cpi-ardl-baseline-03",
+    "forecast_protocol": "rolling_one_step"
+  },
+  "metadata": {
+    "paper_seeds": [],
+    "include_varnn": null,
+    "block_subset_search_strategy": null,
+    "selection_seed_aggregation": null,
+    "ablation_schema_version": null,
+    "benchmark_model_set": null,
+    "lstm_config": null,
+    "proposed_block_subset_search_strategy": null,
+    "proposed_fast_screen_validation_scope": null,
+    "dataset_profile": "cpi-forecast",
+    "dataset_sha256": "4664980139581bea334b2e232ec8458c49e8bf2b35f665ce80065d0d80f94592",
+    "target": "cpi_mom_inflation",
+    "features": [
+      "broad_money",
+      "ppi_qoq",
+      "wti",
+      "gold",
+      "policy_rate",
+      "VNINDEX",
+      "NIKKEI225",
+      "USDVND"
+    ],
+    "date_start": "1995-01-01",
+    "date_end": "2024-12-01",
+    "row_count": 360,
+    "selection_scope": "train_only",
+    "forecast_protocol": "expanding_refit_rolling_one_step"
+  },
+  "runtime": {
+    "python": "3.11.17",
+    "platform": "Linux-7.2.9-201.fc44.x86_64-x86_64-with-glibc2.43",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "statsmodels": "0.15.0",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "sktime": "1.2.0"
+    }
+  },
+  "written_at_utc": "2026-11-02T12:01:06.634425+00:00"
+}

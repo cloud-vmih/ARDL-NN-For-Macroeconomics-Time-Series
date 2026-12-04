@@ -1,0 +1,3 @@
+model,pipeline,target,split,scale,seed,RMSE,MAE,MAPE,R2,Directional_Accuracy
+LSTM_SharedMeanSeed,lstm,unemployment_rate,validation,level,123,2.0531735762980845,0.8426090958231957,10.302440591144046,0.3539201001557437,40.0
+LSTM_SharedMeanSeed,lstm,unemployment_rate,test,level,123,1.6402569239787232,1.5813128185827856,41.30390110299873,-34.43517823540577,39.130434782608695

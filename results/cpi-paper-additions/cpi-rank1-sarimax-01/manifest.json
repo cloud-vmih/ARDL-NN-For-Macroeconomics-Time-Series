@@ -1,0 +1,30 @@
+{
+  "sarimax": {
+    "order": [
+      1,
+      1,
+      1
+    ],
+    "seasonal_order": [
+      0,
+      0,
+      0,
+      12
+    ],
+    "exog_lag": 1,
+    "validation_RMSE": 0.5432896997111165,
+    "test_RMSE": 0.548826394294401,
+    "refit_aic": 712.3606075448256,
+    "refit_converged": true,
+    "refit_iterations": 57
+  },
+  "rank1": {
+    "selected_configuration": "h64_tanh_lr0p003",
+    "selection_mean_validation_RMSE": 0.524807588210603,
+    "mean_test_RMSE": 0.5503383703586825,
+    "sd_test_RMSE": 0.017212896058032594,
+    "elapsed_seconds": 421.85330628599877,
+    "selection_fits": 45,
+    "refit_fits": 45
+  }
+}

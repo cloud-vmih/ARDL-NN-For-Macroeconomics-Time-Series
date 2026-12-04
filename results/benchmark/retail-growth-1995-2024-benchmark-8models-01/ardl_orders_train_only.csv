@@ -1,0 +1,47 @@
+feature,target_lag,target_lags,target_lag_strategy,selected_ic,selected_for_target_lags,target_lag_selection_fallback,error,exog_lag,AIC,BIC,selected_score,nobs,hold_back,rank_within_feature,selected_for_ffnn_grid,combo_rank,combo_score_sum,combo_source,lag_spec_strategy,exog_lags,lag_spec
+__target_lag__,1.0,"(1,)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,2.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,3.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,4.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,5.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,6.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+RPI_growth_mom_pct,,"(1,)",,aic,,,,1.0,718.4763798220611,732.48141266424,718.4763798220611,245.0,6.0,,False,,,,,,
+RPI_growth_mom_pct,,"(1,)",,aic,,,,2.0,715.0861140375654,732.592405090289,715.0861140375654,245.0,6.0,,False,,,,,,
+RPI_growth_mom_pct,,"(1,)",,aic,,,,3.0,708.8828878794134,729.8904371426818,708.8828878794134,245.0,6.0,1.0,True,,,,,,
+RPI_growth_mom_pct,,"(1,)",,aic,,,,4.0,709.8685171825944,734.3773246564075,709.8685171825944,245.0,6.0,2.0,True,,,,,,
+RPI_growth_mom_pct,,"(1,)",,aic,,,,5.0,710.9192841022173,738.9293497865751,710.9192841022173,245.0,6.0,3.0,True,,,,,,
+RPI_growth_mom_pct,,"(1,)",,aic,,,,6.0,712.4948742917284,744.0061981866309,712.4948742917284,245.0,6.0,,False,,,,,,
+PAYEMS_growth_mom_pct,,"(1,)",,aic,,,,1.0,712.8883051184778,726.8933379606567,712.8883051184778,245.0,6.0,,False,,,,,,
+PAYEMS_growth_mom_pct,,"(1,)",,aic,,,,2.0,709.9615941075925,727.4678851603162,709.9615941075925,245.0,6.0,,False,,,,,,
+PAYEMS_growth_mom_pct,,"(1,)",,aic,,,,3.0,707.8689467008614,728.8764959641298,707.8689467008614,245.0,6.0,3.0,True,,,,,,
+PAYEMS_growth_mom_pct,,"(1,)",,aic,,,,4.0,708.3196444479071,732.8284519217202,708.3196444479071,245.0,6.0,,False,,,,,,
+PAYEMS_growth_mom_pct,,"(1,)",,aic,,,,5.0,706.2681858284525,734.2782515128104,706.2681858284525,245.0,6.0,1.0,True,,,,,,
+PAYEMS_growth_mom_pct,,"(1,)",,aic,,,,6.0,707.3625248924134,738.8738487873159,707.3625248924134,245.0,6.0,2.0,True,,,,,,
+UMCSENTx_diff1,,"(1,)",,aic,,,,1.0,718.4619362638026,732.4669691059815,718.4619362638026,245.0,6.0,1.0,True,,,,,,
+UMCSENTx_diff1,,"(1,)",,aic,,,,2.0,719.4143584767227,736.9206495294463,719.4143584767227,245.0,6.0,2.0,True,,,,,,
+UMCSENTx_diff1,,"(1,)",,aic,,,,3.0,720.9060852962888,741.9136345595572,720.9060852962888,245.0,6.0,3.0,True,,,,,,
+UMCSENTx_diff1,,"(1,)",,aic,,,,4.0,721.3670426287072,745.8758501025203,721.3670426287072,245.0,6.0,,False,,,,,,
+UMCSENTx_diff1,,"(1,)",,aic,,,,5.0,723.3519518570644,751.3620175414222,723.3519518570644,245.0,6.0,,False,,,,,,
+UMCSENTx_diff1,,"(1,)",,aic,,,,6.0,725.3317848475664,756.843108742469,725.3317848475664,245.0,6.0,,False,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,1.0,713.962475652956,727.9675084951349,713.962475652956,245.0,6.0,3.0,True,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,2.0,713.1749288645376,730.6812199172613,713.1749288645376,245.0,6.0,1.0,True,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,3.0,715.0495472337648,736.0570964970332,715.0495472337648,245.0,6.0,,False,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,4.0,714.5142658697735,739.0230733435866,714.5142658697735,245.0,6.0,,False,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,5.0,713.7722502224029,741.7823159067608,713.7722502224029,245.0,6.0,2.0,True,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,6.0,714.9355866800952,746.4469105749977,714.9355866800952,245.0,6.0,,False,,,,,,
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,1.0,2846.787938836206,baseline_rank1,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,2.0,2847.385260194071,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2, 3, 4, 5)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2, 3, 4, 5]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,3.0,2847.5754856246244,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,4.0,2847.7403610491265,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1, 2), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1, 2], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,5.0,2847.773568139387,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3, 4), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3, 4], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,6.0,2847.8822779001666,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5, 6), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5, 6], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,7.0,2848.3376824069915,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1, 2), 'CPIAUCSL_growth_mom_pct': (1, 2, 3, 4, 5)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1, 2], CPIAUCSL_growth_mom_pct:[1, 2, 3, 4, 5]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,8.0,2848.3708894972524,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3, 4), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2, 3, 4, 5)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3, 4], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2, 3, 4, 5]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,9.0,2848.3886997086147,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,10.0,2848.479599258032,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5, 6), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2, 3, 4, 5)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5, 6], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2, 3, 4, 5]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,11.0,2848.5279078375447,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1, 2), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1, 2], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,12.0,2848.5611149278056,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3, 4), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3, 4], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,13.0,2848.6698246885853,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5, 6), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5, 6], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,14.0,2848.7259903523072,best_combo_score,staged,"{'RPI_growth_mom_pct': (1, 2, 3, 4), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1, 2), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3, 4], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1, 2], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,15.0,2848.82433505901,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3, 4, 5), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1,), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3, 4, 5], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,16.0,2849.2320878686924,one_feature_perturbation,staged,"{'RPI_growth_mom_pct': (1, 2, 3), 'PAYEMS_growth_mom_pct': (1, 2, 3, 4, 5), 'UMCSENTx_diff1': (1, 2, 3), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | RPI_growth_mom_pct:[1, 2, 3], PAYEMS_growth_mom_pct:[1, 2, 3, 4, 5], UMCSENTx_diff1:[1, 2, 3], CPIAUCSL_growth_mom_pct:[1, 2]"

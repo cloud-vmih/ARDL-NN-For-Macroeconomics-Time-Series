@@ -1,0 +1,110 @@
+===============================================
+Paper
+===============================================
+CẤN KIỂM TRA VÀ SỬA LẠI:
+	- Lỗi định lượng, data provenance, tính nhất quán
+	
+	- Nội dung Algorithm 1 (trang 3, dòng 15–19): chọn ra 1 cấu hình tốt nhất
+	rồi chạy lại (refit) 5 seeds = 725 lần chạy. Nhưng trong Mục III.E và 
+	Bảng VIII) lại ghi là chạy lại cho tất cả 9 cấu hình = 765 lần).
+	
+	- không ghi đây là dữ liệu của Việt Nam (hay nước nào), lấy từ nguồn nào
+	(GSO, IMF, SBV, FRED?), và sai phân bậc 1 là trừ trực tiếp hay log - log
+	
+	- Xem lại lý thuyết và cách họat động của NN để xem có thể fine tune gì
+	(mục tiêu chủ yếu để bỏ search)
+	
+	- 	
+	
+	
+-------------------------------------------------------------	
+	
+[x] Xóa thú nhận mất file code của codex trong trang 4
+
+[x] Thêm MSE thật vào luồng chạy mô hình
+
+[x] Thực nghiệm trên các dataset mới (lưu kết quả trong Obsidian). Nguồn hoàn toàn từ FRED-MD
+
+
+[] Viết lại Mục III.B & III.C (trang 2) - giải thích đúng ý tách riêng để không làm mất các biến có tương tác phi tuyến trước khi đưa vào mạng FFNN.
+
+[] Bổ sung Ablabtion (FNN only với độ trễ cố định 1–6 cho tất cả các biến (Fixed-lag FFNN, không qua bộ lọc ARDL))
+
+[] Kiểm định Paired Diebold–Mariano: Wrapper vs rank-1 với h0: Tối ưu thêm 16 lag combinations có thực sự giúp mô hình dự báo chính xác hơn việc chỉ lấy ARDL rank-1 không?
+
+[] Kiểm định Ljung–Box test trên forecast errors và loss differential
+
+
+=================================================
+TLCN
+=================================================
+
+----------- Một số lệnh hay dùng
+
+	A. KHỞI ĐỘNG HỆ THỐNG (CÓ CẢ DAGSTER + API + UI)
+	
+docker compose --env-file .env \
+  -f infra/compose/compose.lakehouse.yaml \
+  -f infra/compose/compose.dagster.yaml \
+  -f infra/compose/compose.app.yaml \
+  up -d
+
+	B. 
+
+
+
+
+1. Chạy native Silver trên runtime thật:
+	- Cập nhật image dagster-code; chạy Bronze assembly và Spark preflight bằng cấu hình catalog hiện có; sửa lỗi physical schema. Xác minh review có thể không có sentiment.
+	- Đọc Bronze thật, tạo đủ candidate tables, xác định rõ SKIP/COMMIT/CONFLICT. Chưa thay đổi dữ liệu cũ.
+	
+2. Hoàn thiện Silver incremental và recovery
+	- Xử lý dữ liệu mới theo occurrence keys; cùng input thì SKIP; partial commit thì xác minh và tiếp tục phần còn thiếu. Hoàn thiện SCD2 với trạng thái source_place đã tồn tại.
+	- Chạy lại không trùng; dữ liệu mới được thêm đúng; phiên bản place được đóng/mở đúng; lỗi giữa chừng báo snapshot thực tế. 
+	
+3. Xác minh native Silver qua Dagster 
+	- Dùng load_tripadvisor_silver_v2, truyền input đã xác định sang entrypoint. Kiểm tra sau ghi bằng Spark/Trino trong cùng Run. 
+	- Có lần ghi thật và rerun được xác minh. Không bắt nhập snapshot/build ID bằng tay.
+4. Hoàn thiện Gold INITIAL standalone 
+	- Đọc Silver thực tế, chọn current place, dùng geography mapping hiện có; tạo ba Gold DataFrames; provision bảng thiếu và INITIAL vào bảng rỗng. Giữ RESUME cho lần chạy gián đoạn. 
+	- Máy mới tạo được Gold; rerun không append trùng; partial commit có thể RESUME; bảng có dữ liệu khác thì dừng rõ ràng. |
+
+5. Bật Gold INITIAL trong Dagster:
+	- Gỡ chặn INITIAL sau khi standalone đã được xác minh; tái sử dụng build_tripadvisor_gold; nhận Silver inputs tự động và cố định chúng trong Run. 
+	- INITIAL/RESUME chạy thật qua Dagster, có counts/hash/snapshot và Trino verification. 
+
+Có hai điểm cần xử lý rõ trước khi ghi:
+
+Silver đã có dữ liệu legacy: Không thể chạy lại bốn Bronze manifests rồi append dưới native build ID mới vì trùng occurrence keys. Task 1 phải phân loại chính xác phần đã tồn tại. Nếu muốn chuyển toàn bộ dữ liệu cũ sang contract native, đó là migration riêng; không tự ghi đè hoặc đổi ownership trong task này.
+
+Silver chưa enrichment thì Gold thế nào: Cần kiểm tra và thống nhất builder để:
+
+- dim_place vẫn tạo được từ current places.
+- Không coi review chưa enrichment là review trung lập.
+- Các metric sentiment chỉ tính từ predictions hợp lệ.
+- Nếu giữ nghĩa “eligible review” là review đã enrichment thì các counts này bằng 0 khi chưa có predictions; shares bằng NULL khi mẫu số bằng 0.
+
+Luồng sau khi hoàn thành:
+
+File nguồn thật → import_bronze
+                         ↓
+             native Silver normalization
+                         ↓
+              enrichment khi cần
+                         ↓
+              Gold INITIAL / RESUME
+                         ↓
+                 Trino verification
+
+Geography được build độc lập khi cần, không chạy lại theo mọi batch Bronze.
+
+Ranh giới phạm vi: Gold INITIAL chỉ giải quyết bảng mới/rỗng. Khi Silver thay đổi mà Gold đã chứa build khác, cần task REFRESH riêng; không dùng RESUME để âm thầm thay dữ liệu.
+
+Bắt đầu với Task 1. Kết quả cần là runtime preflight thật và danh sách blocker cụ thể, rồi mới thực hiện commit được phép. Chưa cần thay asset model, Qdrant, API hoặc UI.
+
+
+[] luồng gold initial
+[] Multisource loader còn khóa theo bộ batch cũ.
+[] Trùng khóa với build enrichment cũ → FAIL (Đổi thành trả về successed với no_change flag)
+[] Đánh giá các job read-only có thể chuyển thành script để dùng cho các job khác không
+[] Nối các job với executable tables để có thể materialize từ 

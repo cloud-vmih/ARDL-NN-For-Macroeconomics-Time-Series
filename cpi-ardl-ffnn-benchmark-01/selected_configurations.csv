@@ -1,0 +1,5 @@
+pipeline,configuration_id,mean_validation_RMSE,plan_order,selection_criterion,validation_rank,selected
+ardl_ffnn_no_vmd,h64_tanh_lr0p003,0.4958769933137126,8,mean_validation_level_RMSE,1,True
+varnn,h32_tanh_lr0p003,0.5334270406286795,5,mean_validation_level_RMSE,1,True
+lstm,h64_tanh_lr0p001,0.5104299261416919,7,mean_validation_level_RMSE,1,True
+ardl,hqic,0.5511569736064617,2,mean_validation_level_RMSE,1,True

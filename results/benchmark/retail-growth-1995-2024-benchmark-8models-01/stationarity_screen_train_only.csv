@@ -1,0 +1,5 @@
+Variable,Transform used,Decision basis
+RPI_growth_mom_pct,level,disabled
+PAYEMS_growth_mom_pct,level,disabled
+UMCSENTx_diff1,level,disabled
+CPIAUCSL_growth_mom_pct,level,disabled

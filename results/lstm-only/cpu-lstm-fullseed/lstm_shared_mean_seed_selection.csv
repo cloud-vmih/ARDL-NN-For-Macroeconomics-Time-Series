@@ -1,0 +1,5 @@
+mean_seed_rank,lookback,hidden_units,learning_rate,mean_val_level_RMSE,std_val_level_RMSE,mean_val_level_MAE,mean_val_level_MAPE,seed_count,selected,selection_protocol
+1,6,16,0.001,2.04505960078426,0.08253322270390236,0.8581134657862828,11.014763760189108,5,True,mean_level_validation_across_reporting_seeds
+2,6,32,0.001,2.0547261318351815,0.046199705472978095,0.8881442216862407,11.47649202572921,5,False,mean_level_validation_across_reporting_seeds
+3,12,16,0.001,2.1038762836607496,0.0892851321795796,0.9300656489007247,12.305959164721411,5,False,mean_level_validation_across_reporting_seeds
+4,12,32,0.001,2.1391925772202454,0.05222236021267971,0.9649577566651345,12.531796752172408,5,False,mean_level_validation_across_reporting_seeds

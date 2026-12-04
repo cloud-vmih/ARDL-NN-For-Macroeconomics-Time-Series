@@ -1,0 +1,10 @@
+Variable,ADF level p,KPSS level p,Level decision,ADF diff1 p,KPSS diff1 p,Diff1 decision,Transform used,Decision basis,Likely I(2)?
+cpi_mom_inflation,,0.1,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+broad_money,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+ppi_qoq,,,Mixed/unclear,,,Mixed/unclear,diff1,train_only,Yes
+wti,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+gold,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+policy_rate,,0.1,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+VNINDEX,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+NIKKEI225,,0.02473972847818784,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+USDVND,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes

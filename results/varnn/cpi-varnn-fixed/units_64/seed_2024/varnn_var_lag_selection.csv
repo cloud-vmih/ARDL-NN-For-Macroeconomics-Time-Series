@@ -1,0 +1,2 @@
+lag,aic,bic,hqic,fpe,selected_by,selected_lag_used,lag_selection_mode
+1,,,,,fixed,1,fixed

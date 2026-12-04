@@ -1,0 +1,14 @@
+[
+  {
+    "pipeline": "varnn",
+    "source_run": "cpi-varnn-select-order-grid-01",
+    "var_order": 6,
+    "configuration_id": "h64_tanh_lr0p0003"
+  },
+  {
+    "pipeline": "varnn_nodes_from_input",
+    "source_run": "cpi-varnn-select-order-auto-nodes-01",
+    "var_order": 6,
+    "configuration_id": "h30_tanh_lr0p0003"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "order": [
+    1,
+    1,
+    1
+  ],
+  "seasonal_order": [
+    0,
+    0,
+    0,
+    12
+  ],
+  "exog_lag": 1,
+  "validation_RMSE": 0.5432896997111165,
+  "test_RMSE": 0.548826394294401,
+  "refit_aic": 712.3606075448256,
+  "refit_converged": true,
+  "refit_iterations": 57
+}

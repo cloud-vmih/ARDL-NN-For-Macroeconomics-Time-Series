@@ -1,0 +1,22 @@
+{
+  "source_path": "/home/hgiang/ARDL-NN-For-Macroeconomics-Time-Series/cpi_forecast_selected_variables.csv",
+  "source_sha256": "4664980139581bea334b2e232ec8458c49e8bf2b35f665ce80065d0d80f94592",
+  "raw_rows": 360,
+  "transformed_rows": 359,
+  "raw_start": "1995-01-01",
+  "raw_end": "2024-12-01",
+  "target": "cpi_mom_inflation",
+  "features": [
+    "broad_money",
+    "wti",
+    "policy_rate",
+    "USDVND"
+  ],
+  "train_locked_transformations": {
+    "cpi_mom_inflation": "level",
+    "broad_money": "first_difference",
+    "wti": "first_difference",
+    "policy_rate": "level",
+    "USDVND": "first_difference"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_file": "cpi_forecast_selected_variables.csv",
+  "source_sha256": "4664980139581bea334b2e232ec8458c49e8bf2b35f665ce80065d0d80f94592",
+  "panel_sha256": "03cd438c451af4602ccb94884804264f4cbb9fceb4d6a9f249267852b95e9f6c",
+  "target": "cpi_mom_inflation",
+  "features": [
+    "broad_money",
+    "wti",
+    "policy_rate",
+    "USDVND"
+  ],
+  "row_count": 360,
+  "start": "1995-01-01",
+  "end": "2024-12-01",
+  "selection_basis": "economic relevance and train-only lagged ridge proxy; no validation/test used",
+  "excluded_quality_flags": {
+    "ppi_qoq": "unchanged for first 255 monthly rows",
+    "gold": "unchanged for first 68 monthly rows",
+    "VNINDEX": "unchanged for first 67 monthly rows"
+  },
+  "source_release_timing_verified": false
+}

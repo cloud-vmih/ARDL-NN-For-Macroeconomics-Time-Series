@@ -1,0 +1,3 @@
+model,pipeline,target,split,scale,seed,RMSE,MAE,MAPE,R2,Directional_Accuracy
+SARIMAX_ValidationSelected,sarimax,cpi_mom_inflation,validation,level,,0.5667114340368963,0.4205885435026984,139.89331241920982,-0.10515931713127391,68.51851851851852
+SARIMAX_ValidationSelected,sarimax,cpi_mom_inflation,test,level,,0.5868096781341999,0.4378976295900558,166.10722956097916,-0.09169055726252018,67.9245283018868

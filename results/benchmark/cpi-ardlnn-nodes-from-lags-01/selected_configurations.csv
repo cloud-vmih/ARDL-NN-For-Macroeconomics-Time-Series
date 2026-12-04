@@ -1,0 +1,2 @@
+pipeline,configuration_id,split,MSE,RMSE,MAE,MAPE,R2,Directional_Accuracy
+ardlnn_nodes_from_lags,h17_tanh_lr0p0003,validation,0.31307826388642984,0.5580287044311213,0.428896628994492,151.5084419116131,-0.0773426572874403,67.4074074074074

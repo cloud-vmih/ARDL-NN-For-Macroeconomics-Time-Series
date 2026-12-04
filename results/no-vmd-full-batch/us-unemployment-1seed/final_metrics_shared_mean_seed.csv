@@ -1,0 +1,5 @@
+dataset,model,target,uses_vmd,vmd_setting,vmd_modes,activation,split,scale,forecast_protocol,RMSE,MAE,MAPE,R2,Directional_Accuracy,seed
+us_unemployment_awhman_2000_2025_09,ARDL_FFNN_NoVMD_SharedMeanSeed,unemployment_rate,False,no_vmd,0,tanh,test,raw_transformed,rolling_one_step,0.3185971321127653,0.257562787529636,197.00254341167897,-3.5042713718836405,36.95652173913043,7
+us_unemployment_awhman_2000_2025_09,ARDL_FFNN_NoVMD_SharedMeanSeed,unemployment_rate,False,no_vmd,0,tanh,test,level,rolling_one_step,0.3185971321127653,0.257562787529636,6.724131291085103,-0.3368866497279259,34.78260869565217,7
+us_unemployment_awhman_2000_2025_09,ARDL_FFNN_NoVMD_SharedMeanSeed,unemployment_rate,False,no_vmd,0,tanh,validation,raw_transformed,rolling_one_step,1.5902179028643693,0.5174408068419839,95.52098659410895,0.03227904194169251,73.33333333333333,7
+us_unemployment_awhman_2000_2025_09,ARDL_FFNN_NoVMD_SharedMeanSeed,unemployment_rate,False,no_vmd,0,tanh,validation,level,rolling_one_step,1.5902179028643693,0.5174408068419839,6.075824448989856,0.6124317659190777,48.888888888888886,7

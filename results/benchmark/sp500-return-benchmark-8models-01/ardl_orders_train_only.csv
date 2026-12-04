@@ -1,0 +1,47 @@
+feature,target_lag,target_lags,target_lag_strategy,selected_ic,selected_for_target_lags,target_lag_selection_fallback,error,exog_lag,AIC,BIC,selected_score,nobs,hold_back,rank_within_feature,selected_for_ffnn_grid,combo_rank,combo_score_sum,combo_source,lag_spec_strategy,exog_lags,lag_spec
+__target_lag__,1.0,"(1,)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,2.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,3.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,4.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,5.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,6.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+T10YFFM,,"(1,)",,aic,,,,1.0,1348.8447941624172,1362.8498270045961,1348.8447941624172,245.0,6.0,3.0,True,,,,,,
+T10YFFM,,"(1,)",,aic,,,,2.0,1349.4493091202025,1366.955600172926,1349.4493091202025,245.0,6.0,,False,,,,,,
+T10YFFM,,"(1,)",,aic,,,,3.0,1351.4490672086745,1372.4566164719429,1351.4490672086745,245.0,6.0,,False,,,,,,
+T10YFFM,,"(1,)",,aic,,,,4.0,1353.267155514284,1377.775962988097,1353.267155514284,245.0,6.0,,False,,,,,,
+T10YFFM,,"(1,)",,aic,,,,5.0,1345.2159080218757,1373.2259737062336,1345.2159080218757,245.0,6.0,1.0,True,,,,,,
+T10YFFM,,"(1,)",,aic,,,,6.0,1347.054921272231,1378.5662451671335,1347.054921272231,245.0,6.0,2.0,True,,,,,,
+BAAFFM,,"(1,)",,aic,,,,1.0,1348.5465012485126,1362.5515340906916,1348.5465012485126,245.0,6.0,3.0,True,,,,,,
+BAAFFM,,"(1,)",,aic,,,,2.0,1350.060312275737,1367.5666033284606,1350.060312275737,245.0,6.0,,False,,,,,,
+BAAFFM,,"(1,)",,aic,,,,3.0,1351.4396061690315,1372.4471554323,1351.4396061690315,245.0,6.0,,False,,,,,,
+BAAFFM,,"(1,)",,aic,,,,4.0,1351.501487205597,1376.01029467941,1351.501487205597,245.0,6.0,,False,,,,,,
+BAAFFM,,"(1,)",,aic,,,,5.0,1342.7193819690465,1370.7294476534043,1342.7193819690465,245.0,6.0,1.0,True,,,,,,
+BAAFFM,,"(1,)",,aic,,,,6.0,1344.6588875548766,1376.1702114497791,1344.6588875548766,245.0,6.0,2.0,True,,,,,,
+INDPRO_growth_mom_pct,,"(1,)",,aic,,,,1.0,1339.7324955386252,1353.7375283808042,1339.7324955386252,245.0,6.0,,False,,,,,,
+INDPRO_growth_mom_pct,,"(1,)",,aic,,,,2.0,1331.5269830286948,1349.0332740814183,1331.5269830286948,245.0,6.0,2.0,True,,,,,,
+INDPRO_growth_mom_pct,,"(1,)",,aic,,,,3.0,1333.288660976132,1354.2962102394004,1333.288660976132,245.0,6.0,,False,,,,,,
+INDPRO_growth_mom_pct,,"(1,)",,aic,,,,4.0,1330.9222704321194,1355.4310779059324,1330.9222704321194,245.0,6.0,1.0,True,,,,,,
+INDPRO_growth_mom_pct,,"(1,)",,aic,,,,5.0,1332.1124333955418,1360.1224990798996,1332.1124333955418,245.0,6.0,3.0,True,,,,,,
+INDPRO_growth_mom_pct,,"(1,)",,aic,,,,6.0,1333.5846445100183,1365.0959684049208,1333.5846445100183,245.0,6.0,,False,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,1.0,1346.7871299624228,1360.7921628046017,1346.7871299624228,245.0,6.0,1.0,True,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,2.0,1347.532392449619,1365.0386835023426,1347.532392449619,245.0,6.0,2.0,True,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,3.0,1349.329017926431,1370.3365671896995,1349.329017926431,245.0,6.0,3.0,True,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,4.0,1349.5593932191387,1374.0682006929517,1349.5593932191387,245.0,6.0,,False,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,5.0,1349.510627661379,1377.5206933457368,1349.510627661379,245.0,6.0,,False,,,,,,
+CPIAUCSL_growth_mom_pct,,"(1,)",,aic,,,,6.0,1351.021322834768,1382.5326467296704,1351.021322834768,245.0,6.0,,False,,,,,,
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,1.0,5365.644690385465,baseline_rank1,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,2.0,5366.24940298204,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,3.0,5366.389952872661,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,4.0,5366.834853348887,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4, 5), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4, 5], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,5.0,5366.994665469236,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,6.0,5367.483703635819,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5, 6), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5, 6], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,7.0,5367.580115836083,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4, 5), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4, 5], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,8.0,5367.584195971294,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5, 6), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5, 6], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,9.0,5368.088416232395,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5, 6), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5, 6], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,10.0,5368.186578349473,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1, 2, 3)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1, 2, 3]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,11.0,5368.1889085678695,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5, 6), 'INDPRO_growth_mom_pct': (1, 2), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5, 6], INDPRO_growth_mom_pct:[1, 2], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,12.0,5368.228966123015,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5, 6), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5, 6], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,13.0,5368.32945845849,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1, 2, 3, 4, 5, 6), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1, 2)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1, 2, 3, 4, 5, 6], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,14.0,5368.673866599242,best_combo_score,staged,"{'T10YFFM': (1, 2, 3, 4, 5, 6), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4, 5), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5, 6], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4, 5], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,15.0,5369.273576526006,one_feature_perturbation,staged,"{'T10YFFM': (1,), 'BAAFFM': (1, 2, 3, 4, 5), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1], BAAFFM:[1, 2, 3, 4, 5], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,16.0,5371.47180966493,one_feature_perturbation,staged,"{'T10YFFM': (1, 2, 3, 4, 5), 'BAAFFM': (1,), 'INDPRO_growth_mom_pct': (1, 2, 3, 4), 'CPIAUCSL_growth_mom_pct': (1,)}","target:[1] | T10YFFM:[1, 2, 3, 4, 5], BAAFFM:[1], INDPRO_growth_mom_pct:[1, 2, 3, 4], CPIAUCSL_growth_mom_pct:[1]"

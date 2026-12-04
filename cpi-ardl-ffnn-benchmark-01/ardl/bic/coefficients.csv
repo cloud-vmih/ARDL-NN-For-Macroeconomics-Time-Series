@@ -1,0 +1,9 @@
+pipeline,configuration_id,phase,term,coefficient
+ardl,bic,selection,const,0.4437674752660935
+ardl,bic,selection,cpi_mom_inflation.L1,-0.21949445912790794
+ardl,bic,selection,cpi_mom_inflation.L2,-0.24568025476226263
+ardl,bic,selection,policy_rate.L1,-0.04737369563847217
+ardl,bic,refit,const,0.35283255408525116
+ardl,bic,refit,cpi_mom_inflation.L1,-0.1852653632224644
+ardl,bic,refit,cpi_mom_inflation.L2,-0.2348112945980441
+ardl,bic,refit,policy_rate.L1,-0.03982248923496918

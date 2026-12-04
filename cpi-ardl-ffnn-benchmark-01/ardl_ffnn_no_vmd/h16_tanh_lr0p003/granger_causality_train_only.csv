@@ -1,0 +1,5 @@
+cause,effect,lag,F_stat,pvalue,pipeline,configuration_id
+broad_money,cpi_mom_inflation,2,5.693094337815046,0.0038344097481392,ardl_ffnn_no_vmd,h16_tanh_lr0p003
+wti,cpi_mom_inflation,2,1.1079664897904544,0.3318921595446427,ardl_ffnn_no_vmd,h16_tanh_lr0p003
+policy_rate,cpi_mom_inflation,2,3.992490450967066,0.0196771676044068,ardl_ffnn_no_vmd,h16_tanh_lr0p003
+USDVND,cpi_mom_inflation,2,2.331283572900746,0.0993407082521866,ardl_ffnn_no_vmd,h16_tanh_lr0p003

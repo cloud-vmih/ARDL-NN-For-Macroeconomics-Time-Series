@@ -1,0 +1,2 @@
+pipeline,configuration_id,seed,deterministic,criterion,selected_spec,n_train,n_refit_train_val,n_outputs,selection_nobs,parameter_count,selection_training_seconds,refit_training_seconds
+ardl,hqic,,True,hqic,"{""criterion"": ""hqic"", ""exog_lags"": {""USDVND"": [], ""broad_money"": [1, 2], ""policy_rate"": [1, 2, 3], ""wti"": []}, ""selection_ic"": 588.3966601900244, ""selection_nobs"": 244, ""target_lags"": [1, 2]}",244,299,1,244,8,1.9998259230005715,0.005544397000448953

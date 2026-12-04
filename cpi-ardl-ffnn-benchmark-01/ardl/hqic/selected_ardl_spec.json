@@ -1,0 +1,22 @@
+{
+  "target_lags": [
+    1,
+    2
+  ],
+  "exog_lags": {
+    "broad_money": [
+      1,
+      2
+    ],
+    "wti": [],
+    "policy_rate": [
+      1,
+      2,
+      3
+    ],
+    "USDVND": []
+  },
+  "criterion": "hqic",
+  "selection_ic": 588.3966601900244,
+  "selection_nobs": 244
+}

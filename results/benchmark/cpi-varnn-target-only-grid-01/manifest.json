@@ -1,0 +1,77 @@
+{
+  "status": "success",
+  "models": [
+    "varnn"
+  ],
+  "hidden_units": [
+    8,
+    16,
+    24,
+    32,
+    64
+  ],
+  "learning_rate": 0.0003,
+  "seeds": [
+    7,
+    42,
+    123,
+    2024,
+    2025
+  ],
+  "target": "cpi_mom_inflation",
+  "features": [
+    "broad_money",
+    "wti",
+    "policy_rate",
+    "USDVND"
+  ],
+  "raw_split": [
+    251,
+    55,
+    54
+  ],
+  "transforms": {
+    "cpi_mom_inflation": "level",
+    "policy_rate": "level",
+    "broad_money": "diff1",
+    "wti": "diff1",
+    "USDVND": "diff1"
+  },
+  "data_sha256": "4664980139581bea334b2e232ec8458c49e8bf2b35f665ce80065d0d80f94592",
+  "epochs": 100,
+  "batch_size": 32,
+  "patience": 12,
+  "min_delta": 1e-05,
+  "scaler": "train-only frozen MinMax [-1,1]",
+  "shuffle": true,
+  "forecast_protocol": "rolling_one_step_observed_history",
+  "varnn_output_dimension": 1,
+  "varnn_loss_scope": "scaled_CPI_only",
+  "runtime": {
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.14.1",
+    "tensorflow_built_with_cuda": true,
+    "cuda_version": "12.5.1",
+    "cudnn_version": "9",
+    "requested_device": "auto",
+    "selected_device": "/CPU:0",
+    "physical_gpu_count": 0,
+    "selected_gpu_name": null,
+    "deterministic_ops": true,
+    "memory_growth": true
+  },
+  "var_order": 6,
+  "lag_spec_count": 0,
+  "var_lag_selection_method": "statsmodels_VAR_select_order",
+  "var_lag_criterion": "aic",
+  "var_maxlags": 6,
+  "var_min_lag_used": 1,
+  "varnn_nodes_from_input": false,
+  "varnn_effective_hidden_units": [
+    8,
+    16,
+    24,
+    32,
+    64
+  ]
+}

@@ -1,0 +1,2 @@
+mean_seed_rank,hidden_units,activation,learning_rate,mean_val_level_RMSE,std_val_level_RMSE,mean_val_level_MAE,mean_val_level_MAPE,seed_count,selected,selection_protocol
+1,32,tanh,0.001,1.608276469761122,0.017282377073776178,0.49692755324988747,5.727601493241267,5,True,mean_level_validation_across_reporting_seeds

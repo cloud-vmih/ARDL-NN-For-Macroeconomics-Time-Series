@@ -1,0 +1,26 @@
+{
+  "source": "data/2026-10-MD.csv",
+  "source_sha256": "56df9d964f9c846c076a924bad81c3a8ba85f865805c8a564b10c2ffeaaeebfe",
+  "output": "data/PCEPI_inflation_4_exogs_FRED_MD_2026_10_1995_2024.csv",
+  "output_sha256": "4e7eb43fbad2386ad69fa0493b1dc6f1534f52c4c97680e2a1236a22093359cc",
+  "target": "PCEPI_inflation_mom_pct",
+  "target_formula": "100 * (PCEPI[t] / PCEPI[t-1] - 1)",
+  "features": [
+    "OILPRICEx",
+    "FEDFUNDS",
+    "INDPRO",
+    "TWEXAFEGSMTHx"
+  ],
+  "exog_transform_applied": "none; raw FRED-MD values",
+  "fred_md_transform_codes": {
+    "PCEPI": 6,
+    "OILPRICEx": 6,
+    "FEDFUNDS": 2,
+    "INDPRO": 5,
+    "TWEXAFEGSMTHx": 5
+  },
+  "rows": 360,
+  "start": "1995-01-01",
+  "end": "2024-12-01",
+  "source_release_timing_verified": false
+}

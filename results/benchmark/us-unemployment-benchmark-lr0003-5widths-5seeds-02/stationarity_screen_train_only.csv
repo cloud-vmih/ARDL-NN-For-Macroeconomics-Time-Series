@@ -1,0 +1,5 @@
+Variable,ADF level p,KPSS level p,Level decision,ADF diff1 p,KPSS diff1 p,Diff1 decision,Transform used,Decision basis,Likely I(2)?
+manufacturing_hours,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+nonfarm_payrolls,,0.01,Mixed/unclear,,0.08777103945637794,Mixed/unclear,diff1,train_only,Yes
+cpi_all_items,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes
+industrial_prod,,0.01,Mixed/unclear,,0.1,Mixed/unclear,diff1,train_only,Yes

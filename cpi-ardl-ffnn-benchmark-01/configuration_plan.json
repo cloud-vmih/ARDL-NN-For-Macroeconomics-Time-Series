@@ -1,0 +1,220 @@
+{
+  "ardl_ffnn_no_vmd": [
+    {
+      "configuration_id": "h16_tanh_lr0p0003",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h16_tanh_lr0p001",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h16_tanh_lr0p003",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p0003",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p001",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p003",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p0003",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p001",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p003",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    }
+  ],
+  "varnn": [
+    {
+      "configuration_id": "h16_tanh_lr0p0003",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h16_tanh_lr0p001",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h16_tanh_lr0p003",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p0003",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p001",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p003",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p0003",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p001",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p003",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    }
+  ],
+  "lstm": [
+    {
+      "configuration_id": "h16_tanh_lr0p0003",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h16_tanh_lr0p001",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h16_tanh_lr0p003",
+      "hidden_units": 16,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p0003",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p001",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h32_tanh_lr0p003",
+      "hidden_units": 32,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p0003",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p001",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.001,
+      "criterion": null
+    },
+    {
+      "configuration_id": "h64_tanh_lr0p003",
+      "hidden_units": 64,
+      "activation": "tanh",
+      "learning_rate": 0.003,
+      "criterion": null
+    }
+  ],
+  "ardl": [
+    {
+      "configuration_id": "aic",
+      "hidden_units": null,
+      "activation": null,
+      "learning_rate": null,
+      "criterion": "aic"
+    },
+    {
+      "configuration_id": "bic",
+      "hidden_units": null,
+      "activation": null,
+      "learning_rate": null,
+      "criterion": "bic"
+    },
+    {
+      "configuration_id": "hqic",
+      "hidden_units": null,
+      "activation": null,
+      "learning_rate": null,
+      "criterion": "hqic"
+    }
+  ]
+}

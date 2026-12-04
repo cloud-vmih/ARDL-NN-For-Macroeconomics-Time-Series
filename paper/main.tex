@@ -1,0 +1,298 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,multirow,graphicx,url,cite,algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{figures/}}
+\newcommand{\method}{ARDL--FFNN}
+
+\title{ARDL-Guided Neural Forecasting for Small-Sample CPI Data:\\Accuracy, Lag Optimization, and Selection Stability}
+\author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Affiliation withheld for peer review}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Selecting autoregressive and distributed lags is difficult in small multivariate economic samples: a fixed lag window may include irrelevant inputs, whereas a neural wrapper can repeatedly reuse a short validation period. We study an autoregressive distributed lag (ARDL)-guided feedforward neural network in which ARDL information criteria screen cumulative lag blocks and a bounded wrapper evaluates at most 16 lag combinations. The method is assessed on a 360-month consumer-price-inflation panel with four lagged macroeconomic covariates, a chronological 251/55/54 train/validation/test split, nine neural configurations, and five random seeds. Across the predefined configuration grid, ARDL--FFNN obtains the lowest observed mean test RMSE (0.5302), compared with LSTM (0.5338), ARDL (0.5393), validation-selected SARIMAX (0.5488), and VAR--NN (0.5742). However, the validation-selected wrapper configuration yields RMSE 0.5916, while a matched ARDL rank-1 ablation yields 0.5503. Validation and test configuration ranks are negatively associated ($\rho=-0.467$), and finite-sample forecast-comparison tests do not establish superiority at the 5\% level. Thus, ARDL screening provides a competitive and interpretable neural input design, but extensive wrapper optimization does not reliably improve generalization in this small-sample case. The results emphasize reporting configuration sensitivity and locked selection outcomes alongside best observed accuracy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ARDL, CPI forecasting, feedforward neural network, lag selection, small sample, wrapper feature selection
+\end{IEEEkeywords}
+
+\section{Introduction}
+Inflation forecasting combines a limited number of monthly observations with many plausible delayed effects. Monetary aggregates, energy prices, policy rates, and exchange rates may influence consumer prices at different lags. Expanding all variables over a common window quickly raises dimension, while choosing a single fixed order can discard useful timing information. This tension is especially important for neural predictors, whose flexibility can amplify estimation variance in small samples.
+
+ARDL models offer an interpretable representation of target persistence and delayed exogenous effects \cite{pesaran2001bounds}. Information criteria provide a disciplined, training-only mechanism for screening lag orders \cite{stoica2004model}. Yet the lag structure preferred by a linear ARDL need not be optimal for a nonlinear neural predictor. A natural alternative is therefore a filter--wrapper design: ARDL narrows the lag space, and validation error chooses among a bounded set of neural input combinations. Such a design may improve accuracy, but repeated wrapper evaluation can over-adapt to the validation regime.
+
+This paper asks three questions. First, does ARDL-guided neural forecasting provide competitive accuracy across a predefined architecture grid? Second, does a 16-combination neural wrapper improve upon using the top-ranked ARDL combination alone? Third, is validation-based model ranking stable on a test interval containing the post-2020 inflation regime? We answer these questions using a monthly CPI case study with common data, dates, information sets, and evaluation metrics.
+
+Our contributions are empirical and deliberately narrow. We formalize a code-faithful ARDL filter--neural wrapper in which ARDL performs input selection rather than forecast combination. We report nine width/learning-rate configurations over five seeds, compare ARDL--FFNN with ARDL, SARIMAX, LSTM, and VAR--NN, and introduce a matched rank-1 ablation. Finally, we distinguish grid-average accuracy, validation-selected performance, and best observed test performance. This distinction changes the conclusion: ARDL--FFNN has the lowest observed grid-average RMSE, but its wrapper-selected model generalizes poorly and no forecast-comparison test establishes 5\%-level superiority.
+
+\section{Related Work}
+ARDL methods model a dependent variable using its own lags and distributed lags of exogenous variables. Although much foundational ARDL work concerns inference and level relationships \cite{pesaran2001bounds}, the same lag structure can support predictive screening. AIC and related criteria balance fit against parameter count, but their rankings are derived for the fitted statistical model and do not guarantee optimal nonlinear inputs \cite{stoica2004model}.
+
+Lagged-input feedforward networks have long been used for time-series prediction \cite{tang1993feedforward}. Statistical--neural combinations also have a substantial history: Zhang's ARIMA--ANN method combines linear forecasts with nonlinear residual modeling \cite{zhang2003hybrid}. Our system is different. ARDL coefficients do not generate a component forecast and ARDL residuals are not passed to the network; ARDL is solely a filter for the neural design vector.
+
+Feature selection for neural forecasting may combine filters and wrappers. Crone and Kourentzes \cite{crone2010feature} show that filter--wrapper selection is an established concept, so our contribution is not the generic combination. Instead, we examine an interpretable ARDL criterion for ranking cumulative multivariate lag blocks under an explicit 16-specification budget. LSTM provides a recurrent comparator \cite{hochreiter1997lstm}, whereas VAR--NN tests a multivariate fixed-window neural formulation. Classical ARDL and SARIMAX represent lower-variance statistical alternatives \cite{box2015time}.
+
+This positioning separates our method from two common uses of the term ``hybrid.'' In forecast-combination systems, statistical and neural predictions are blended; in residual hybrids, a network models errors left by a statistical forecast. Here, neither operation occurs. ARDL estimates are used only to restrict and rank the input space, after which the FFNN is the sole proposed predictor. The scientific question is therefore whether an econometrically informed filter and a bounded nonlinear wrapper provide a useful accuracy--cost trade-off, rather than whether two forecasts can be combined.
+
+Evaluation must respect temporal ordering. Cross-validation can be valid for autoregression under restrictive conditions \cite{bergmeir2018cv}, but structural change motivates chronological validation and a locked final interval here. Forecast errors share common dates and are serially dependent; we consequently use the Diebold--Mariano framework \cite{diebold1995comparing} with the Harvey--Leybourne--Newbold (HLN) finite-sample correction \cite{harvey1997testing}. The remaining gap is evidence on whether ARDL screening and bounded neural wrapper search deliver accuracy that survives locked testing in a small multivariate economic sample.
+
+\section{Methodology}
+\subsection{Forecasting Problem}
+Let $y_t$ denote monthly inflation and $x_{j,t}$ the $j$th exogenous series. A lag specification $S=(L_y,L_1,\ldots,L_m)$ defines
+\begin{equation}
+ z_t(S)=[y_{t-\ell}:\ell\in L_y;\ x_{j,t-k}:k\in L_j,\ j=1,\ldots,m].
+\end{equation}
+Every lag is at least one, so the information set at origin $t$ contains values dated no later than $t-1$. The scalar neural forecast is
+\begin{equation}
+ \hat y_t=b_2+\mathbf w_2^\top\tanh(\mathbf W_1 z_t(S)+\mathbf b_1),
+\end{equation}
+trained by Adam to minimize mean squared error (MSE).
+
+\subsection{Training-Only ARDL Filter}
+Let $P=Q=6$ denote the maximum target and exogenous orders. Target lags $L_y\subseteq\{1,\ldots,P\}$ are selected once on the training sample using \texttt{ardl\_select\_order}; lag one is forced and the same six-observation holdback is used for all candidates. For each exogenous variable $x_j$ and maximum order $q\in\{1,\ldots,Q\}$, the filter then estimates a separate conditional model
+\begin{equation}
+y_t=\alpha+\sum_{\ell\in L_y}\phi_{\ell}y_{t-\ell}
++\sum_{k=1}^{q}\beta_{j,k}x_{j,t-k}+\varepsilon_{j,q,t}.
+\end{equation}
+This step does not remove any of the four preselected variables; it chooses a cumulative lag-block length for each one. The candidate score is
+\begin{equation}
+ \operatorname{AIC}_{j,q}=2k_{j,q}-2\log \hat{\mathcal L}_{j,q}.
+\end{equation}
+For each $j$, the three lowest-AIC orders form $\mathcal Q_j$. This ranks contiguous blocks $\{1,\ldots,q\}$ rather than arbitrary sparse subsets and keeps the selected timing structure interpretable. The ARDL coefficients and residuals are not inputs to the final FFNN.
+
+\subsection{Bounded Combination Construction and Wrapper}
+The retained Cartesian space is
+\begin{equation}
+\Omega=\mathcal Q_1\times\cdots\times\mathcal Q_m,
+\qquad |\Omega|=3^4=81.
+\end{equation}
+A combination $\boldsymbol q=(q_1,\ldots,q_m)$ is ranked by the additive filter score
+\begin{equation}
+C(\boldsymbol q)=\sum_{j=1}^{m}\operatorname{AIC}_{j,q_j}.
+\end{equation}
+Instead of evaluating all 81 combinations, the staged constructor first inserts the all-rank-1 baseline. It next changes one variable at a time to each of its two alternative retained orders, producing at most $m(K-1)=8$ one-feature perturbations. The lowest-$C$ combinations not already included fill the remaining positions up to budget $B=16$. Each order $q_j$ is expanded into lags $1{:}q_j$ when constructing the supervised design.
+
+For a neural configuration $h$ and five seeds $\mathcal R$, the best lag specification conditional on $h$ is
+\begin{equation}
+ S_h^*=\arg\min_{S\in\mathcal C}
+ \frac{1}{|\mathcal R|}\sum_{r\in\mathcal R}\operatorname{RMSE}_{val}(S,h,r).
+\end{equation}
+The configuration is then selected by the same mean-seed validation criterion, $h^*=\arg\min_h \overline{\operatorname{RMSE}}_{val}(S_h^*,h)$. The rank-1 ablation fixes $S$ to the minimum-$C(S)$ combination while retaining the same configurations and seeds. Thus, the ablation removes wrapper breadth without changing the neural search or reporting protocol.
+
+Table~\ref{tab:filter} reports the actual training-only filter output. For example, broad-money maximum order two has the smallest AIC in its block, whereas USD/VND order five ranks first and order two ranks second. Consequently, the all-rank-1 vector is $(2,1,3,5)$ for broad money, WTI, policy rate, and USD/VND. The eventual wrapper winner $(3,1,3,2)$ is not the lowest aggregate-AIC combination: it replaces two rank-1 choices because its nonlinear validation error is lower. This example makes the division of labor explicit---AIC determines which 81 combinations are admissible and how they enter the bounded set, while the neural validation objective makes the final choice.
+
+\begin{table}[t]
+\caption{Training-Only Exogenous Lag-Block Ranking}\label{tab:filter}\centering\scriptsize
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{2}{c}{Rank 1}&\multicolumn{2}{c}{Rank 2}&\multicolumn{2}{c}{Rank 3}\\
+Variable & $q$ & AIC & $q$ & AIC & $q$ & AIC\\\midrule
+Broad money &2&583.43&3&585.39&4&587.20\\
+WTI &1&588.59&2&590.18&3&591.89\\
+Policy rate &3&581.52&1&582.36&4&583.46\\
+USD/VND &5&587.46&2&587.80&6&588.75\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training, Refit, and Forecasting}
+Each series is scaled to $[-1,1]$ using parameters fitted on the initial transformed training sample. A single tanh hidden layer and linear output are trained for at most 100 epochs with batch size 32. External-validation early stopping uses patience 12 and minimum improvement $10^{-5}$. For each seed, a fresh network is then initialized and fitted on train plus validation for the selected number of epochs; scalers remain frozen. Test predictions are one-step, teacher-forced forecasts using observed lagged history. Hence no test value selects a lag specification, architecture, learning rate, or epoch.
+
+\subsection{End-to-End Procedure and Cost}
+The following pseudocode summarizes the implemented sequence. ARDL filtering is deterministic conditional on the software stack, whereas the wrapper averages validation error over neural seeds before making a selection.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.97\columnwidth}
+\footnotesize
+\textbf{Algorithm 1: ARDL-Guided Bounded Neural Lag Search}
+\begin{algorithmic}[1]
+\REQUIRE Training data $D_{tr}$, validation data $D_v$, $P,Q,K,B$, configurations $\mathcal H$, seeds $\mathcal R$
+\STATE Select target lags $L_y$ on $D_{tr}$; force lag 1
+\FOR{each exogenous variable $x_j$}
+  \FOR{$q=1,\ldots,Q$}
+    \STATE Fit ARDL with $L_y$ and cumulative block $x_{j,t-1:t-q}$
+    \STATE Store $\operatorname{AIC}_{j,q}$
+  \ENDFOR
+  \STATE Retain the $K$ lowest-AIC orders as $\mathcal Q_j$
+\ENDFOR
+\STATE Add the all-rank-1 combination to $\mathcal C$
+\STATE Add one-variable perturbations to $\mathcal C$
+\STATE Fill $\mathcal C$ by increasing $C(\boldsymbol q)$ until $|\mathcal C|=B$
+\FOR{$h\in\mathcal H$ and $S\in\mathcal C$}
+  \STATE Train one FFNN per $r\in\mathcal R$; score mean validation RMSE
+\ENDFOR
+\STATE Select $(S^*,h^*)$ using validation only
+\FOR{$r\in\mathcal R$}
+  \STATE Fresh refit on train$+$validation for its selected best epoch
+  \STATE Issue one-step locked-test forecasts using observed lagged history
+\ENDFOR
+\RETURN Selected lag structure, forecasts, metrics, and fit audit
+\end{algorithmic}
+\end{minipage}
+\caption{The bounded search used in the CPI experiment.}
+\label{fig:algorithm}
+\end{figure}
+
+With $B=16$, $|\mathcal H|=9$, and $|\mathcal R|=5$, wrapper selection requires $16\times9\times5=720$ neural fits. Refitting all configuration--seed pairs adds 45 fits, for 765 total. Rank-1 requires 45 selection fits and 45 refits, or 90 total; the wrapper therefore uses 8.5 times as many neural fits. Fit counts are more comparable than wall time because the archived runs do not share identical hardware conditions.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.5mm and 4mm, every node/.style={font=\scriptsize}, box/.style={draw,rounded corners,align=center,minimum height=6mm,minimum width=18mm},arr/.style={-{Latex[length=1.5mm]}}]
+\node[box] (train) {Training-only\\panel};
+\node[box,right=of train] (ardl) {ARDL lag\\screening};
+\node[box,right=of ardl] (rank) {Ranked lag\\blocks};
+\node[box,below=of rank] (comb) {$\leq16$ lag\\combinations};
+\node[box,left=of comb] (ffnn) {FFNN wrapper\\validation};
+\node[box,left=of ffnn] (refit) {Fixed-epoch\\refit};
+\node[box,below=of refit] (test) {Locked rolling\\test};
+\draw[arr] (train)--(ardl);\draw[arr] (ardl)--(rank);\draw[arr] (rank)--(comb);\draw[arr] (comb)--(ffnn);\draw[arr] (ffnn)--(refit);\draw[arr] (refit)--(test);
+\end{tikzpicture}
+\caption{Code-faithful ARDL filter--neural wrapper. ARDL selects inputs; only the FFNN issues the proposed forecast.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Experimental Setup}
+\subsection{Data and Temporal Protocol}
+The panel contains 360 monthly observations from January 1995 through December 2024. The target is month-on-month CPI inflation. Broad money, WTI oil price, policy rate, and USD/VND are the four exogenous inputs. Training-only stationarity screening retains inflation and policy rate in levels and first-differences the remaining inputs. The raw split contains 251 training months (through November 2015), 55 validation months (through June 2020), and 54 test months (July 2020--December 2024). Differencing leaves 250 transformed training rows; a common six-month holdback produces 244 selection samples and 299 train-plus-validation refit samples. The archived panel SHA-256 is \texttt{03cd438c...b95e9f6c}. Release-vintage timing was not verified, so we claim forecast-safe calendar lags, not real-time vintage availability.
+
+\begin{table}[t]
+\caption{Dataset and Transformations}\label{tab:data}\centering\footnotesize
+\begin{tabular}{lll}\toprule Series & Role & Transform \\ \midrule
+CPI monthly inflation & Target & Level\\ Broad money & Exogenous & First difference\\ WTI price & Exogenous & First difference\\ Policy rate & Exogenous & Level\\ USD/VND & Exogenous & First difference\\ \bottomrule\end{tabular}
+\end{table}
+
+Figure~\ref{fig:chronology} places the chronological protocol in the context of the complete target history. The locked test begins in July 2020 and contains movements that are visibly larger than much of the earlier sample. This observation motivates the selection-stability analysis, but it is not used to alter the split or choose a different model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{cpi_chronological_splits.pdf}
+\caption{Monthly CPI inflation and the fixed chronological train, validation, and test periods.}
+\label{fig:chronology}
+\end{figure}
+
+\subsection{Models and Metrics}
+Neural configurations cross hidden width $\{16,32,64\}$ with learning rate $\{0.0003,0.001,0.003\}$; activation is tanh and seeds are $\{7,42,123,2024,2025\}$. Dropout and $L_2$ penalties are zero. LSTM uses lookback six; VAR--NN selects VAR order from 1--6 by training AIC. ARDL considers AIC, BIC, and HQIC specifications. Matched SARIMAX searches 15 nonseasonal/seasonal order pairs on validation, uses exogenous lag one, refits on train plus validation, and updates the state with observed targets without parameter re-estimation.
+
+\begin{table}[t]
+\caption{Common Experimental Protocol}\label{tab:protocol}\centering\scriptsize
+\begin{tabular}{ll}\toprule Item & Setting \\\midrule
+Neural grid & units $\{16,32,64\}$; LR $\{.0003,.001,.003\}$\\
+Reporting seeds & $\{7,42,123,2024,2025\}$\\
+Training & tanh, Adam, batch 32, maximum 100 epochs\\
+Early stopping & external validation; patience 12\\
+Scaling & train-fitted MinMax $[-1,1]$, frozen at refit\\
+Forecast & rolling one-step with observed lagged history\\
+Selection & mean validation RMSE across five seeds\\
+Primary metric & test RMSE; MAE as secondary metric\\\bottomrule
+\end{tabular}
+\end{table}
+
+The comparators are designed to share the transformed panel, chronological boundaries, maximum six-month memory, and one-step information set, while preserving their native model structure. Table~\ref{tab:comparators} distinguishes the full configuration plan from the representative model selected on validation. In particular, VAR--NN learns all five transformed series jointly, whereas ARDL--FFNN and LSTM optimize a scalar target loss. These are meaningful forecasting comparators, not identical parameterizations or equal-cost searches.
+
+\begin{table}[t]
+\caption{Comparator Construction and Validation Winner}\label{tab:comparators}\centering\scriptsize
+\begin{tabular}{lp{2.25cm}p{2.05cm}}\toprule
+Model & Structure/search & Validation winner\\\midrule
+ARDL--FFNN & 16 LagSpecs; 9 neural settings; scalar output & 64 units, LR .003\\
+LSTM & lookback 6; 9 neural settings; scalar output & 64 units, LR .001\\
+VAR--NN & VAR-AIC lag 1--6; 9 settings; five outputs & lag 6, 32 units, LR .003\\
+ARDL & AIC, BIC, HQIC order selection & HQIC specification\\
+SARIMAX & 15 order pairs; exogenous lag 1 & $(1,1,1)(0,0,0)_{12}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The primary descriptive estimand averages each neural metric over five seeds within configuration and then weights the nine configurations equally. This measures performance across the predefined grid; it is not a forecast ensemble. ARDL is averaged over three IC specifications, while SARIMAX is one validation-selected model, so the comparison is informative but not budget-symmetric. RMSE is primary and MAE is secondary; $R^2$ and directional accuracy (DA) provide complementary summaries. MAPE is omitted from the main comparison because inflation approaches zero.
+
+For a compact inference check, squared error is averaged over configurations and seeds at each of the 54 common test origins. HLN-corrected Diebold--Mariano tests then compare paired origin-level losses. With only 54 origins, absence of rejection is not evidence of equivalence.
+
+\subsection{Selection Discipline and Reproducibility}
+All neural models use the same five reporting seeds and the same chronological forecast origins. Stationarity decisions and MinMax parameters are estimated from the training period only. Validation data select lag specification, hidden width, learning rate, and seed-specific refit epoch; the test period does not replace any of these choices. Consequently, the best observed test configuration is reported only as a sensitivity result and never substituted for the validation winner. This discipline is essential because the configuration with the lowest test RMSE ranks last on validation.
+
+The experiment archive retains per-seed forecasts, validation rankings, selected lag structures, completed-fit counts, temporal coverage, and dataset hashes. The isolated rank-1 and matched-SARIMAX runner is available with its outputs. A reproducibility limitation remains: the exact original benchmark entry point is absent from the tracked source snapshot, although its protocol and detailed artifacts were preserved. In addition, lagging each input by at least one calendar month prevents contemporaneous use but does not establish real-time vintage availability.
+
+\section{Results and Discussion}
+\subsection{Configuration-Grid Accuracy}
+Table~\ref{tab:overall} reports the predefined-grid summary. ARDL--FFNN has the lowest observed RMSE (0.5302), MAE (0.3850), and the highest $R^2$ (0.1044). Its RMSE is 0.69\% below LSTM, 1.68\% below ARDL averaged over IC choices, 3.40\% below matched SARIMAX, and 7.66\% below VAR--NN. SARIMAX has the highest DA. These small and metric-dependent differences motivate cautious language.
+
+\begin{table}[t]
+\caption{Test Performance Across the Declared Plan}\label{tab:overall}\centering\scriptsize
+\begin{tabular}{lrrrr}\toprule Model & RMSE & MAE & $R^2$ & DA(\%)\\\midrule
+ARDL--FFNN & \textbf{.5302}&\textbf{.3850}&\textbf{.1044}&72.79\\
+LSTM & .5338&.3864&.0951&69.94\\
+ARDL & .5393&.3970&.0770&69.18\\
+SARIMAX & .5488&.3990&.0451&\textbf{73.58}\\
+VAR--NN & .5742&.4292&-.0537&69.18\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{configuration_heatmaps.pdf}\caption{Mean test RMSE across five seeds for the nine neural configurations.}\label{fig:heatmaps}\end{figure}
+
+\subsection{Sensitivity and Selection Stability}
+Figure~\ref{fig:heatmaps} shows that ARDL--FFNN is strong over most of its grid, but the 64-unit, 0.003-learning-rate cell is unstable. The best observed test configuration is 32 units and learning rate 0.0003, with RMSE $0.5122\pm0.0175$. It ranked ninth of nine on validation and therefore cannot replace the locked winner. Conversely, validation selected 64 units and 0.003 (validation RMSE 0.4959), which produced test RMSE $0.5916\pm0.0768$.
+
+Table~\ref{tab:configurations} exposes the complete configuration evidence behind the grid average. Seven of nine configurations have mean test RMSE between 0.5122 and 0.5297; the selected 64-unit, 0.003 configuration is the principal exception. Thus, the overall ARDL--FFNN average is not produced by a single favorable seed or architecture. At the same time, the table demonstrates why grid-average performance cannot be interpreted as the accuracy of a deployable validation-selected model.
+
+\begin{table}[t]
+\caption{ARDL--FFNN Configuration Sensitivity}\label{tab:configurations}\centering\scriptsize
+\begin{tabular}{rrrrr}\toprule
+Units & LR & Val. rank & Val. RMSE & Test RMSE $\pm$ SD\\\midrule
+16 & .0003 & 8 & .5148 & .5297 $\pm$ .0262\\
+16 & .0010 & 5 & .5058 & .5256 $\pm$ .0382\\
+16 & .0030 & 2 & .4979 & .5188 $\pm$ .0102\\
+32 & .0003 & 9 & .5195 & \textbf{.5122 $\pm$ .0175}\\
+32 & .0010 & 7 & .5082 & .5142 $\pm$ .0133\\
+32 & .0030 & 4 & .5024 & .5404 $\pm$ .0292\\
+64 & .0003 & 6 & .5065 & .5246 $\pm$ .0119\\
+64 & .0010 & 3 & .4994 & .5145 $\pm$ .0126\\
+64 & .0030 & \textbf{1} & \textbf{.4959} & .5916 $\pm$ .0768\\\bottomrule
+\end{tabular}
+\end{table}
+
+Across the nine configurations, validation and test RMSE have Spearman $\rho=-0.467$ ($p=0.205$). The negative estimate is practically concerning but imprecise because only nine configuration pairs are available. Figure~\ref{fig:stability} makes the reversal visible. The test starts in July 2020 and includes unusually large inflation movements; distribution shift is plausible, but the experiment cannot isolate it from validation reuse and neural variance. Seed variation compounds this issue: the selected wrapper configuration ranges from 0.5304 to 0.7197 test RMSE across its five seeds. All seeds are retained in the reported mean and standard deviation.
+
+\begin{figure}[t]\centering\includegraphics[width=.9\columnwidth]{validation_test_stability.pdf}\caption{ARDL--FFNN validation versus test RMSE. Lower validation error did not imply lower test error.}\label{fig:stability}\end{figure}
+
+\subsection{Does Wrapper Optimization Add Value?}
+The rank-1 ARDL specification uses target lags 1--6, broad-money lags 1--2, WTI lag 1, policy-rate lags 1--3, and USD/VND lags 1--5. Keeping the same nine configurations, five seeds, scaling, early stopping, and refit policy, rank-1 selection again chooses 64 units and learning rate 0.003. Its test RMSE is $0.5503\pm0.0172$, materially below the wrapper winner's $0.5916\pm0.0768$. Thus H2 is not supported.
+
+Table~\ref{tab:lags} shows what the wrapper changes. Both specifications retain all four variables and target lags 1--6. Relative to rank-1, the wrapper adds broad-money lag 3 but shortens the USD/VND block from five lags to two, reducing the design from 17 to 15 inputs. The lower-dimensional design attains better validation error, but this advantage reverses on test. This is predictive evidence about two input representations, not a causal claim that particular exchange-rate or money lags determine inflation.
+
+\begin{table}[t]
+\caption{Rank-1 and Wrapper-Selected Lag Structures}\label{tab:lags}\centering\footnotesize
+\begin{tabular}{lcc}\toprule
+Input block & ARDL rank-1 & Wrapper winner\\\midrule
+CPI target & 1--6 & 1--6\\
+Broad money & 1--2 & 1--3\\
+WTI & 1 & 1\\
+Policy rate & 1--3 & 1--3\\
+USD/VND & 1--5 & 1--2\\
+Total inputs & 17 & 15\\\bottomrule
+\end{tabular}
+\end{table}
+
+The computational contrast reinforces this result. Wrapper evaluation requires $16\times9\times5=720$ selection fits and 45 refits (765 total), versus 45 selection fits and 45 refits (90 total) for rank-1. The wrapper uses 8.5 times as many neural fits without improving the locked result. This does not show wrappers are generally ineffective; it shows that a larger search budget can be harmful when repeatedly optimized on one short validation block.
+
+\begin{table}[t]
+\caption{Lag-Search Ablation}\label{tab:ablation}\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule Method & Lag specs & Fits & Val. RMSE & Test RMSE\\\midrule
+ARDL rank-1 &1&90&.5248&.5503$\pm$.0172\\
+Neural wrapper &16&765&\textbf{.4959}&.5916$\pm$.0768\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Forecast Comparison Inference}
+HLN-corrected tests do not reject equal predictive accuracy at 5\%: the two-sided $p$-values against LSTM, ARDL, SARIMAX, and VAR--NN are 0.870, 0.590, 0.427, and 0.058, respectively. We therefore describe ARDL--FFNN as having the lowest observed grid-average RMSE, not as statistically superior. The inferential calculation averages squared loss at each origin before taking a square root, whereas Table~\ref{tab:overall} averages member RMSE values; these are deliberately distinct summaries rather than inconsistent results.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{selected_test_forecasts.pdf}\caption{Actual CPI inflation and mean neural predictions for validation-selected configurations; statistical models are deterministic.}\label{fig:forecasts}\end{figure}
+
+\subsection{Limitations and Threats to Validity}
+The study uses one national CPI panel and only 54 test origins, limiting external validity and statistical power. The test interval contains the pandemic and inflation shock, while training ends in 2015. The same 55-month validation block evaluates many lag/model choices, which can induce selection bias. Grid-average accuracy is robust to reporting one lucky configuration but is not a deployable single-model selection rule, and averaging three ARDL IC choices or one SARIMAX winner is not computationally symmetric with nine neural configurations. Source values were lagged by at least one calendar month, yet archival release vintages were not verified. Finally, the exact original benchmark runner was not retained in tracked source; artifacts fully record its protocol, and the new rank-1/SARIMAX runner is isolated and reproducible, but complete executable provenance of the original run remains a limitation.
+
+\section{Conclusion}
+ARDL-guided FFNN achieved the lowest observed average RMSE across the predefined CPI configuration grid, modestly improving on LSTM, ARDL, matched SARIMAX, and VAR--NN. This supports ARDL screening as a competitive, interpretable neural input mechanism. It does not establish superiority: paired forecast tests do not reject at 5\%, and the validation-selected wrapper model underperforms a much cheaper ARDL rank-1 ablation. Validation/test ranks are unstable, so best observed test accuracy must be separated from locked model selection. For small economic samples, expanding wrapper search should be justified by nested or repeated temporal validation rather than assumed to improve generalization.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

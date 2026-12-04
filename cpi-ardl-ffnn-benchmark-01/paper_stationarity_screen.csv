@@ -1,0 +1,6 @@
+Variable,ADF level p,KPSS level p,Level decision,ADF diff1 p,KPSS diff1 p,Diff1 decision,Transform used,Decision basis,Likely I(2)?
+cpi_mom_inflation,7.296899888286647e-06,0.1,Stationary,2.903423772251405e-25,0.1,Stationary,level,train_only,No
+broad_money,0.666653252600617,0.01,Non-stationary,0.0016116795295210702,0.1,Stationary,diff1,train_only,No
+wti,0.40066411694696163,0.01,Non-stationary,1.0285166454563487e-11,0.1,Stationary,diff1,train_only,No
+policy_rate,0.03407333159864792,0.1,Stationary,2.96011524574782e-09,0.1,Stationary,level,train_only,No
+USDVND,0.9179280482871939,0.01,Non-stationary,0.05949554581342003,0.1,Mixed/unclear,diff1,train_only,Yes

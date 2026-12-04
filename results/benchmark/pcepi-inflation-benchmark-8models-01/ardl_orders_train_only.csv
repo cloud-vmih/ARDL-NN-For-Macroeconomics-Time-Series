@@ -1,0 +1,47 @@
+feature,target_lag,target_lags,target_lag_strategy,selected_ic,selected_for_target_lags,target_lag_selection_fallback,error,exog_lag,AIC,BIC,selected_score,nobs,hold_back,rank_within_feature,selected_for_ffnn_grid,combo_rank,combo_score_sum,combo_source,lag_spec_strategy,exog_lags,lag_spec
+__target_lag__,1.0,"(1,)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,2.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,3.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,4.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,5.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,6.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+OILPRICEx,,"(1,)",,aic,,,,1.0,-189.4069765459534,-175.4183036447806,-189.4069765459534,244.0,6.0,2.0,True,,,,,,
+OILPRICEx,,"(1,)",,aic,,,,2.0,-190.30064707178,-172.814805945314,-190.30064707178,244.0,6.0,1.0,True,,,,,,
+OILPRICEx,,"(1,)",,aic,,,,3.0,-189.1412460854451,-168.15823673368587,-189.1412460854451,244.0,6.0,3.0,True,,,,,,
+OILPRICEx,,"(1,)",,aic,,,,4.0,-187.35351356257615,-162.87333598552374,-187.35351356257615,244.0,6.0,,False,,,,,,
+OILPRICEx,,"(1,)",,aic,,,,5.0,-185.40355620739587,-157.42621040505026,-185.40355620739587,244.0,6.0,,False,,,,,,
+OILPRICEx,,"(1,)",,aic,,,,6.0,-183.40573249185192,-151.9312184642131,-183.40573249185192,244.0,6.0,,False,,,,,,
+FEDFUNDS,,"(1,)",,aic,,,,1.0,-124.76011701570633,-110.77144411453352,-124.76011701570633,244.0,6.0,3.0,True,,,,,,
+FEDFUNDS,,"(1,)",,aic,,,,2.0,-123.16146369307282,-105.6756225666068,-123.16146369307282,244.0,6.0,,False,,,,,,
+FEDFUNDS,,"(1,)",,aic,,,,3.0,-126.26810636184214,-105.28509701008292,-126.26810636184214,244.0,6.0,1.0,True,,,,,,
+FEDFUNDS,,"(1,)",,aic,,,,4.0,-125.63974259971886,-101.15956502266644,-125.63974259971886,244.0,6.0,2.0,True,,,,,,
+FEDFUNDS,,"(1,)",,aic,,,,5.0,-124.45517431942008,-96.47782851707447,-124.45517431942008,244.0,6.0,,False,,,,,,
+FEDFUNDS,,"(1,)",,aic,,,,6.0,-123.62064756987346,-92.14613354223464,-123.62064756987346,244.0,6.0,,False,,,,,,
+INDPRO,,"(1,)",,aic,,,,1.0,-121.03581986664278,-107.04714696546998,-121.03581986664278,244.0,6.0,,False,,,,,,
+INDPRO,,"(1,)",,aic,,,,2.0,-133.93199717116931,-116.4461560447033,-133.93199717116931,244.0,6.0,2.0,True,,,,,,
+INDPRO,,"(1,)",,aic,,,,3.0,-132.78987148524803,-111.8068621334888,-132.78987148524803,244.0,6.0,,False,,,,,,
+INDPRO,,"(1,)",,aic,,,,4.0,-133.47072772720117,-108.99055015014875,-133.47072772720117,244.0,6.0,,False,,,,,,
+INDPRO,,"(1,)",,aic,,,,5.0,-134.96783614776172,-106.9904903454161,-134.96783614776172,244.0,6.0,1.0,True,,,,,,
+INDPRO,,"(1,)",,aic,,,,6.0,-133.5687911949681,-102.09427716732928,-133.5687911949681,244.0,6.0,3.0,True,,,,,,
+TWEXAFEGSMTHx,,"(1,)",,aic,,,,1.0,-128.59660799710616,-114.60793509593336,-128.59660799710616,244.0,6.0,1.0,True,,,,,,
+TWEXAFEGSMTHx,,"(1,)",,aic,,,,2.0,-126.82657790252625,-109.34073677606024,-126.82657790252625,244.0,6.0,3.0,True,,,,,,
+TWEXAFEGSMTHx,,"(1,)",,aic,,,,3.0,-127.95527748944232,-106.9722681376831,-127.95527748944232,244.0,6.0,2.0,True,,,,,,
+TWEXAFEGSMTHx,,"(1,)",,aic,,,,4.0,-126.03234971704563,-101.55217213999322,-126.03234971704563,244.0,6.0,,False,,,,,,
+TWEXAFEGSMTHx,,"(1,)",,aic,,,,5.0,-124.06654773833858,-96.08920193599297,-124.06654773833858,244.0,6.0,,False,,,,,,
+TWEXAFEGSMTHx,,"(1,)",,aic,,,,6.0,-124.24488738238139,-92.77037335474257,-124.24488738238139,244.0,6.0,,False,,,,,,
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,1.0,-580.13319757849,baseline_rank1,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,2.0,-579.5048338163667,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3, 4), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3, 4], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,3.0,-579.4918670708262,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1, 2, 3)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1, 2, 3]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,4.0,-579.2395270526633,one_feature_perturbation,staged,"{'OILPRICEx': (1,), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,5.0,-579.0973586018977,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,6.0,-578.9737965921552,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2, 3), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2, 3], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,7.0,-578.8635033087029,best_combo_score,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3, 4), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1, 2, 3)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3, 4], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1, 2, 3]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,8.0,-578.7341526256964,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5, 6), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5, 6], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,9.0,-578.6252082323542,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1,), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,10.0,-578.6111632905402,best_combo_score,staged,"{'OILPRICEx': (1,), 'FEDFUNDS': (1, 2, 3, 4), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1], FEDFUNDS:[1, 2, 3, 4], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,11.0,-578.5981965449996,best_combo_score,staged,"{'OILPRICEx': (1,), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1, 2, 3)}","target:[1] | OILPRICEx:[1], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1, 2, 3]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,12.0,-578.4689948397743,best_combo_score,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3, 4), 'INDPRO': (1, 2), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3, 4], INDPRO:[1, 2], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,13.0,-578.4560280942337,best_combo_score,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2), 'TWEXAFEGSMTHx': (1, 2, 3)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2], TWEXAFEGSMTHx:[1, 2, 3]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,14.0,-578.36316748391,one_feature_perturbation,staged,"{'OILPRICEx': (1, 2), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1, 2)}","target:[1] | OILPRICEx:[1, 2], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1, 2]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,15.0,-578.3454328300318,best_combo_score,staged,"{'OILPRICEx': (1, 2, 3), 'FEDFUNDS': (1, 2, 3, 4), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1,)}","target:[1] | OILPRICEx:[1, 2, 3], FEDFUNDS:[1, 2, 3, 4], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,16.0,-578.3324660844912,best_combo_score,staged,"{'OILPRICEx': (1, 2, 3), 'FEDFUNDS': (1, 2, 3), 'INDPRO': (1, 2, 3, 4, 5), 'TWEXAFEGSMTHx': (1, 2, 3)}","target:[1] | OILPRICEx:[1, 2, 3], FEDFUNDS:[1, 2, 3], INDPRO:[1, 2, 3, 4, 5], TWEXAFEGSMTHx:[1, 2, 3]"

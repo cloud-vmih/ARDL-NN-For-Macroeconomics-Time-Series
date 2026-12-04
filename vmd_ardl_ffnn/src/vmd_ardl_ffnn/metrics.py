@@ -25,6 +25,7 @@ def evaluate_forecast(y_true, y_pred) -> dict[str, float]:
         else float("nan")
     )
     return {
+        "MSE": float(np.mean((y_true - y_pred) ** 2)),
         "RMSE": float(np.sqrt(np.mean((y_true - y_pred) ** 2))),
         "MAE": float(np.mean(np.abs(y_true - y_pred))),
         "MAPE": float(np.nanmean(np.abs((y_true - y_pred) / denom)) * 100.0),

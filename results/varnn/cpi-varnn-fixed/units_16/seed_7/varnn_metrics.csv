@@ -1,0 +1,7 @@
+model,split,target,scale,forecast_protocol,RMSE,MAE,MAPE
+VARNN,train,cpi_mom_inflation,raw_transformed,rolling_one_step,1.1605837584084537,0.7785895959847792,3073.9887205738837
+VARNN,validation,cpi_mom_inflation,raw_transformed,rolling_one_step,0.6891888766634499,0.4841192746645144,150.67206339714085
+VARNN,test,cpi_mom_inflation,raw_transformed,rolling_one_step,0.817240783155684,0.571168370363767,180.28202298845983
+VARNN,train,cpi_mom_inflation,level,rolling_one_step,1.1605837584084537,0.7785895959847792,232.03796531684304
+VARNN,validation,cpi_mom_inflation,level,rolling_one_step,0.6891888766634499,0.4841192746645144,159.82736257785103
+VARNN,test,cpi_mom_inflation,level,rolling_one_step,0.817240783155684,0.571168370363767,222.92091160476963

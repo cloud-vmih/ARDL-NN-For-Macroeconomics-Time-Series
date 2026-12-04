@@ -1,0 +1,33 @@
+{
+  "source": "data/2026-10-MD.csv",
+  "source_sha256": "56df9d964f9c846c076a924bad81c3a8ba85f865805c8a564b10c2ffeaaeebfe",
+  "output": "data/SP500_return_4_exogs_FRED_MD_2026_10_1995_2024.csv",
+  "output_sha256": "519e17bcd57227f5c6b56784573ef6962852aa469dc36975c79341a566fda414",
+  "target": "SP500_return_mom_pct",
+  "features": [
+    "T10YFFM",
+    "BAAFFM",
+    "INDPRO_growth_mom_pct",
+    "CPIAUCSL_growth_mom_pct"
+  ],
+  "transformations": {
+    "SP500_return_mom_pct": "100 * diff(log(S&P 500))",
+    "T10YFFM": "level",
+    "BAAFFM": "level",
+    "INDPRO_growth_mom_pct": "100 * diff(log(INDPRO))",
+    "CPIAUCSL_growth_mom_pct": "100 * diff(log(CPIAUCSL))"
+  },
+  "source_columns": {
+    "SP500_return_mom_pct": "S&P 500",
+    "T10YFFM": "T10YFFM",
+    "BAAFFM": "BAAFFM",
+    "INDPRO_growth_mom_pct": "INDPRO",
+    "CPIAUCSL_growth_mom_pct": "CPIAUCSL"
+  },
+  "already_transformed": true,
+  "preprocessing_note": "Preserve supplied transformations; no additional differencing.",
+  "rows": 360,
+  "start": "1995-01-01",
+  "end": "2024-12-01",
+  "source_release_timing_verified": false
+}

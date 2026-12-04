@@ -1,0 +1,2 @@
+ardl_selection_seconds,vmd_cache_seconds,ffnn_search_seconds,refit_forecast_seconds,total_runtime_seconds,pipeline,configuration_id
+2.283117711000159,0.0,134.595895294,3.9906716159994176,141.20729102299993,ardl_ffnn_no_vmd,h64_tanh_lr0p003

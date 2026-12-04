@@ -1,0 +1,47 @@
+feature,target_lag,target_lags,target_lag_strategy,selected_ic,selected_for_target_lags,target_lag_selection_fallback,error,exog_lag,AIC,BIC,selected_score,nobs,hold_back,rank_within_feature,selected_for_ffnn_grid,combo_rank,combo_score_sum,combo_source,lag_spec_strategy,exog_lags,lag_spec
+__target_lag__,1.0,"(1, 2, 3, 4)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,2.0,"(1, 2, 3, 4)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,3.0,"(1, 2, 3, 4)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,4.0,"(1, 2, 3, 4)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,5.0,"(1, 2, 3, 4)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,6.0,"(1, 2, 3, 4)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+DPCERA3M086SBEA,,"(1, 2, 3, 4)",,aic,,,,1.0,535.7124178496135,561.6621897028557,535.7124178496135,301.0,6.0,,False,,,,,,
+DPCERA3M086SBEA,,"(1, 2, 3, 4)",,aic,,,,2.0,530.310507005957,559.967389123948,530.310507005957,301.0,6.0,,False,,,,,,
+DPCERA3M086SBEA,,"(1, 2, 3, 4)",,aic,,,,3.0,525.4461032211104,558.8100956038504,525.4461032211104,301.0,6.0,1.0,True,,,,,,
+DPCERA3M086SBEA,,"(1, 2, 3, 4)",,aic,,,,4.0,527.1407502323791,564.2118528798679,527.1407502323791,301.0,6.0,2.0,True,,,,,,
+DPCERA3M086SBEA,,"(1, 2, 3, 4)",,aic,,,,5.0,528.7908212193336,569.5690341315712,528.7908212193336,301.0,6.0,3.0,True,,,,,,
+DPCERA3M086SBEA,,"(1, 2, 3, 4)",,aic,,,,6.0,530.3549010635766,574.840224240563,530.3549010635766,301.0,6.0,,False,,,,,,
+RETAILx,,"(1, 2, 3, 4)",,aic,,,,1.0,531.9066736554214,557.8564455086636,531.9066736554214,301.0,6.0,,False,,,,,,
+RETAILx,,"(1, 2, 3, 4)",,aic,,,,2.0,522.1279388718937,551.7848209898847,522.1279388718937,301.0,6.0,3.0,True,,,,,,
+RETAILx,,"(1, 2, 3, 4)",,aic,,,,3.0,519.2547501769204,552.6187425596603,519.2547501769204,301.0,6.0,1.0,True,,,,,,
+RETAILx,,"(1, 2, 3, 4)",,aic,,,,4.0,520.7106315703465,557.7817342178354,520.7106315703465,301.0,6.0,2.0,True,,,,,,
+RETAILx,,"(1, 2, 3, 4)",,aic,,,,5.0,522.4977309830745,563.2759438953121,522.4977309830745,301.0,6.0,,False,,,,,,
+RETAILx,,"(1, 2, 3, 4)",,aic,,,,6.0,524.3658494117198,568.8511725887063,524.3658494117198,301.0,6.0,,False,,,,,,
+HOUST,,"(1, 2, 3, 4)",,aic,,,,1.0,533.2445006632095,559.1942725164516,533.2445006632095,301.0,6.0,,False,,,,,,
+HOUST,,"(1, 2, 3, 4)",,aic,,,,2.0,526.71146929408,556.368351412071,526.71146929408,301.0,6.0,2.0,True,,,,,,
+HOUST,,"(1, 2, 3, 4)",,aic,,,,3.0,527.3439599815895,560.7079523643293,527.3439599815895,301.0,6.0,3.0,True,,,,,,
+HOUST,,"(1, 2, 3, 4)",,aic,,,,4.0,526.1522842053765,563.2233868528652,526.1522842053765,301.0,6.0,1.0,True,,,,,,
+HOUST,,"(1, 2, 3, 4)",,aic,,,,5.0,528.1019013690645,568.8801142813022,528.1019013690645,301.0,6.0,,False,,,,,,
+HOUST,,"(1, 2, 3, 4)",,aic,,,,6.0,529.9420722699158,574.4273954469022,529.9420722699158,301.0,6.0,,False,,,,,,
+FEDFUNDS,,"(1, 2, 3, 4)",,aic,,,,1.0,528.7277240702925,554.6774959235347,528.7277240702925,301.0,6.0,1.0,True,,,,,,
+FEDFUNDS,,"(1, 2, 3, 4)",,aic,,,,2.0,530.6578448782585,560.3147269962495,530.6578448782585,301.0,6.0,2.0,True,,,,,,
+FEDFUNDS,,"(1, 2, 3, 4)",,aic,,,,3.0,532.5947819338284,565.9587743165682,532.5947819338284,301.0,6.0,3.0,True,,,,,,
+FEDFUNDS,,"(1, 2, 3, 4)",,aic,,,,4.0,533.7614550184256,570.8325576659144,533.7614550184256,301.0,6.0,,False,,,,,,
+FEDFUNDS,,"(1, 2, 3, 4)",,aic,,,,5.0,535.1945166236115,575.9727295358492,535.1945166236115,301.0,6.0,,False,,,,,,
+FEDFUNDS,,"(1, 2, 3, 4)",,aic,,,,6.0,537.1790177116246,581.6643408886112,537.1790177116246,301.0,6.0,,False,,,,,,
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,1.0,2099.5808616737,baseline_rank1,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2, 3, 4], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,2.0,2100.1400467624035,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,3.0,2100.7725374499128,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2, 3], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,4.0,2101.036743067126,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3, 4), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3, 4], HOUST:[1, 2, 3, 4], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,5.0,2101.2755086849684,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3, 4), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3, 4], RETAILx:[1, 2, 3], HOUST:[1, 2, 3, 4], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,6.0,2101.510982481666,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1, 2)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2, 3, 4], FEDFUNDS:[1, 2]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,7.0,2101.5959281558294,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3, 4), 'HOUST': (1, 2), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3, 4], HOUST:[1, 2], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,8.0,2101.834693773672,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3, 4), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3, 4], RETAILx:[1, 2, 3], HOUST:[1, 2], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,9.0,2102.0701675703694,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2), 'FEDFUNDS': (1, 2)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2], FEDFUNDS:[1, 2]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,10.0,2102.228418843339,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3, 4), 'HOUST': (1, 2, 3), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3, 4], HOUST:[1, 2, 3], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,11.0,2102.454050368673,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2], HOUST:[1, 2, 3, 4], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,12.0,2102.4671844611817,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3, 4), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3, 4], RETAILx:[1, 2, 3], HOUST:[1, 2, 3], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,13.0,2102.7026582578787,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3), 'FEDFUNDS': (1, 2)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2, 3], FEDFUNDS:[1, 2]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,14.0,2102.7313900783947,best_combo_score,staged,"{'DPCERA3M086SBEA': (1, 2, 3, 4), 'RETAILx': (1, 2, 3, 4), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3, 4], RETAILx:[1, 2, 3, 4], HOUST:[1, 2, 3, 4], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,15.0,2102.925579671923,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3, 4, 5), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1,)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3, 4, 5], RETAILx:[1, 2, 3], HOUST:[1, 2, 3, 4], FEDFUNDS:[1]"
+__ffnn_combo__,,"(1, 2, 3, 4)",,aic,,,,,,,,,,,,16.0,2103.447919537236,one_feature_perturbation,staged,"{'DPCERA3M086SBEA': (1, 2, 3), 'RETAILx': (1, 2, 3), 'HOUST': (1, 2, 3, 4), 'FEDFUNDS': (1, 2, 3)}","target:[1, 2, 3, 4] | DPCERA3M086SBEA:[1, 2, 3], RETAILx:[1, 2, 3], HOUST:[1, 2, 3, 4], FEDFUNDS:[1, 2, 3]"

@@ -69,6 +69,10 @@ SEQUENTIAL_CHECKPOINT_SCHEMA_VERSION = 1
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.pipeline == "benchmark" and args.dataset_profile in {"cpi-forecast", "us-unemployment", "indpro-growth", "pcepi-inflation", "retail-growth", "housing-growth", "sp500-return"}:
+        from .cpi_research_benchmark import run_cpi_benchmark
+        run_cpi_benchmark(args)
+        return 0
     csv_path = args.data.resolve()
     if not csv_path.exists():
         print(f"Dataset not found: {csv_path}", file=sys.stderr)

@@ -1,0 +1,7 @@
+model,split,target,scale,forecast_protocol,RMSE,MAE,MAPE
+VARNN,train,unemployment_rate,raw_transformed,rolling_one_step,0.15396820123005672,0.1233475637336878,90.51821520927963
+VARNN,validation,unemployment_rate,raw_transformed,rolling_one_step,1.6334101485651233,0.5145220820832512,95.68126359940469
+VARNN,test,unemployment_rate,raw_transformed,rolling_one_step,0.24120523157421891,0.17908528460675185,136.49015790166186
+VARNN,train,unemployment_rate,level,rolling_one_step,0.15396820123005672,0.1233475637336878,2.0802304965282197
+VARNN,validation,unemployment_rate,level,rolling_one_step,1.6334101485651233,0.5145220820832512,5.86431695530949
+VARNN,test,unemployment_rate,level,rolling_one_step,0.24120523157421894,0.17908528460675185,4.7666351267157525

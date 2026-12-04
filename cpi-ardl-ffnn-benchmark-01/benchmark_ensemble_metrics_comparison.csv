@@ -1,0 +1,9 @@
+model,pipeline,target,split,scale,estimand,ensemble_member_count,RMSE,MAE,MAPE,R2,Directional_Accuracy,configuration_id
+ardl,ardl,cpi_mom_inflation,test,level,ensemble_mean_prediction,1,0.5210621293973924,0.38125666047213497,154.68364840674792,0.1392361134914094,66.0377358490566,hqic
+ardl,ardl,cpi_mom_inflation,validation,level,ensemble_mean_prediction,1,0.5511569736064617,0.4153043351718733,149.10124464515062,-0.04532551894946679,68.51851851851852,hqic
+ardl_ffnn_no_vmd,ardl_ffnn_no_vmd,cpi_mom_inflation,test,level,ensemble_mean_prediction,5,0.5790016461330728,0.438811799176041,212.32438890398194,-0.06283198294519687,69.81132075471697,h64_tanh_lr0p003
+ardl_ffnn_no_vmd,ardl_ffnn_no_vmd,cpi_mom_inflation,validation,level,ensemble_mean_prediction,5,0.49297916792418256,0.38314819554107665,117.37154114633061,0.163707746266186,68.51851851851852,h64_tanh_lr0p003
+lstm,lstm,cpi_mom_inflation,test,level,ensemble_mean_prediction,5,0.5312584810996857,0.38676264951545697,117.77343321712776,0.1052189653344302,66.0377358490566,h64_tanh_lr0p001
+lstm,lstm,cpi_mom_inflation,validation,level,ensemble_mean_prediction,5,0.5096790659768881,0.39633257328976085,119.714836433877,0.10608848528915327,68.51851851851852,h64_tanh_lr0p001
+varnn,varnn,cpi_mom_inflation,test,level,ensemble_mean_prediction,5,0.5320377798444617,0.3867710057751338,151.95704583237244,0.10259194592631449,71.69811320754717,h32_tanh_lr0p003
+varnn,varnn,cpi_mom_inflation,validation,level,ensemble_mean_prediction,5,0.5264022714838871,0.4087783250069989,138.9528644415941,0.04646541765863155,66.66666666666666,h32_tanh_lr0p003

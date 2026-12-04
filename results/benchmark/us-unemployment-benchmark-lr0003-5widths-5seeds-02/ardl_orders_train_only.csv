@@ -1,0 +1,47 @@
+feature,target_lag,target_lags,target_lag_strategy,selected_ic,selected_for_target_lags,target_lag_selection_fallback,error,exog_lag,AIC,BIC,selected_score,nobs,hold_back,rank_within_feature,selected_for_ffnn_grid,combo_rank,combo_score_sum,combo_source,lag_spec_strategy,exog_lags,lag_spec
+__target_lag__,1.0,"(1,)",ardl_select_order,aic,True,False,,,,,,,,,,,,,,,
+__target_lag__,2.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,3.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,4.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,5.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+__target_lag__,6.0,"(1,)",ardl_select_order,aic,False,False,,,,,,,,,,,,,,,
+manufacturing_hours,,"(1,)",,aic,,,,1.0,-121.27760798052853,-107.90827097266929,-121.27760798052853,209.0,6.0,,False,,,,,,
+manufacturing_hours,,"(1,)",,aic,,,,2.0,-126.89215977381298,-110.18048851398892,-126.89215977381298,209.0,6.0,,False,,,,,,
+manufacturing_hours,,"(1,)",,aic,,,,3.0,-130.26807874771328,-110.21407323592442,-130.26807874771328,209.0,6.0,1.0,True,,,,,,
+manufacturing_hours,,"(1,)",,aic,,,,4.0,-129.21358297790002,-105.81724321414634,-129.21358297790002,209.0,6.0,3.0,True,,,,,,
+manufacturing_hours,,"(1,)",,aic,,,,5.0,-129.8642933945564,-103.12561937883791,-129.8642933945564,209.0,6.0,2.0,True,,,,,,
+manufacturing_hours,,"(1,)",,aic,,,,6.0,-128.02714811289732,-97.94613984521402,-128.02714811289732,209.0,6.0,,False,,,,,,
+nonfarm_payrolls,,"(1,)",,aic,,,,1.0,-160.58697277651214,-147.21763576865288,-160.58697277651214,209.0,6.0,,False,,,,,,
+nonfarm_payrolls,,"(1,)",,aic,,,,2.0,-175.67016491401859,-158.95849365419454,-175.67016491401859,209.0,6.0,2.0,True,,,,,,
+nonfarm_payrolls,,"(1,)",,aic,,,,3.0,-176.34277024764933,-156.28876473586047,-176.34277024764933,209.0,6.0,1.0,True,,,,,,
+nonfarm_payrolls,,"(1,)",,aic,,,,4.0,-175.208184971238,-151.81184520748434,-175.208184971238,209.0,6.0,3.0,True,,,,,,
+nonfarm_payrolls,,"(1,)",,aic,,,,5.0,-173.21005283020452,-146.47137881448603,-173.21005283020452,209.0,6.0,,False,,,,,,
+nonfarm_payrolls,,"(1,)",,aic,,,,6.0,-171.21558386251715,-141.13457559483385,-171.21558386251715,209.0,6.0,,False,,,,,,
+cpi_all_items,,"(1,)",,aic,,,,1.0,-120.85628375425856,-107.48694674639931,-120.85628375425856,209.0,6.0,2.0,True,,,,,,
+cpi_all_items,,"(1,)",,aic,,,,2.0,-119.08808838976117,-102.37641712993711,-119.08808838976117,209.0,6.0,,False,,,,,,
+cpi_all_items,,"(1,)",,aic,,,,3.0,-120.26518961864127,-100.21118410685241,-120.26518961864127,209.0,6.0,3.0,True,,,,,,
+cpi_all_items,,"(1,)",,aic,,,,4.0,-118.26635346432298,-94.8700137005693,-118.26635346432298,209.0,6.0,,False,,,,,,
+cpi_all_items,,"(1,)",,aic,,,,5.0,-121.37295858970407,-94.63428457398558,-121.37295858970407,209.0,6.0,1.0,True,,,,,,
+cpi_all_items,,"(1,)",,aic,,,,6.0,-119.64085635392027,-89.55984808623697,-119.64085635392027,209.0,6.0,,False,,,,,,
+industrial_prod,,"(1,)",,aic,,,,1.0,-120.27528145691144,-106.9059444490522,-120.27528145691144,209.0,6.0,,False,,,,,,
+industrial_prod,,"(1,)",,aic,,,,2.0,-118.33504212964831,-101.62337086982426,-118.33504212964831,209.0,6.0,,False,,,,,,
+industrial_prod,,"(1,)",,aic,,,,3.0,-120.58639441771703,-100.53238890592817,-120.58639441771703,209.0,6.0,3.0,True,,,,,,
+industrial_prod,,"(1,)",,aic,,,,4.0,-120.01984997026403,-96.62351020651036,-120.01984997026403,209.0,6.0,,False,,,,,,
+industrial_prod,,"(1,)",,aic,,,,5.0,-121.79479110047856,-95.05611708476007,-121.79479110047856,209.0,6.0,2.0,True,,,,,,
+industrial_prod,,"(1,)",,aic,,,,6.0,-125.20142131260357,-95.12041304492027,-125.20142131260357,209.0,6.0,1.0,True,,,,,,
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,1.0,-553.1852288976703,baseline_rank1,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,2.0,-552.7814435445134,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3, 4, 5), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4, 5], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,3.0,-552.6685540622248,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1,), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,4.0,-552.5126235640395,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,5.0,-552.2647687090679,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3, 4, 5), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1,), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4, 5], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,6.0,-552.130733127857,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3, 4), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,7.0,-552.1088382108826,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3, 4, 5), 'nonfarm_payrolls': (1, 2), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4, 5], nonfarm_payrolls:[1, 2], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,8.0,-552.0774599266075,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,9.0,-552.0506436212589,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2, 3, 4), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2, 3, 4], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,10.0,-551.9959487285939,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2), 'cpi_all_items': (1,), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2], cpi_all_items:[1], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,11.0,-551.6736745734506,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3, 4, 5), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4, 5], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,12.0,-551.646858268102,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3, 4, 5), 'nonfarm_payrolls': (1, 2, 3, 4), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4, 5], nonfarm_payrolls:[1, 2, 3, 4], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,13.0,-551.6140582924114,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3, 4), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1,), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,14.0,-551.592163375437,best_combo_score,staged,"{'manufacturing_hours': (1, 2, 3, 4, 5), 'nonfarm_payrolls': (1, 2), 'cpi_all_items': (1,), 'industrial_prod': (1, 2, 3, 4, 5, 6)}","target:[1] | manufacturing_hours:[1, 2, 3, 4, 5], nonfarm_payrolls:[1, 2], cpi_all_items:[1], industrial_prod:[1, 2, 3, 4, 5, 6]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,15.0,-549.7785986855453,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3, 4, 5)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3, 4, 5]"
+__ffnn_combo__,,"(1,)",,aic,,,,,,,,,,,,16.0,-548.5702020027837,one_feature_perturbation,staged,"{'manufacturing_hours': (1, 2, 3), 'nonfarm_payrolls': (1, 2, 3), 'cpi_all_items': (1, 2, 3, 4, 5), 'industrial_prod': (1, 2, 3)}","target:[1] | manufacturing_hours:[1, 2, 3], nonfarm_payrolls:[1, 2, 3], cpi_all_items:[1, 2, 3, 4, 5], industrial_prod:[1, 2, 3]"

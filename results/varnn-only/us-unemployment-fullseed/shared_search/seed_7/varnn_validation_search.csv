@@ -1,0 +1,2 @@
+hidden_units,activation,learning_rate,Val RMSE,Val Level RMSE,Val Level MAE,Val Level MAPE,selected,seed,selection_scope
+32,tanh,0.001,1.6120422224289361,1.6120422224289361,0.4994652759552043,5.790640963573771,True,7,validation_only

@@ -1,0 +1,5 @@
+split,selected_lag,lag_criterion,X_shape,Y_shape
+all,1,aic,"(358, 1, 9)","(358, 9)"
+train,1,aic,"(249, 1, 9)","(249, 9)"
+validation,1,aic,"(55, 1, 9)","(55, 9)"
+test,1,aic,"(54, 1, 9)","(54, 9)"

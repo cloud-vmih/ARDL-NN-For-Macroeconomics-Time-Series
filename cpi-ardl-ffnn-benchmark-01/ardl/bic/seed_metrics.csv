@@ -1,0 +1,3 @@
+pipeline,configuration_id,model,target,split,seed,scale,RMSE,MAE,MAPE,R2,Directional_Accuracy
+ardl,bic,ardl,cpi_mom_inflation,validation,,level,0.5746955253257225,0.42131064047259414,152.19643475008473,-0.1365186596976189,72.22222222222221
+ardl,bic,ardl,cpi_mom_inflation,test,,level,0.5327991613769009,0.393470357655292,176.35709086325065,0.10002160657170289,67.9245283018868

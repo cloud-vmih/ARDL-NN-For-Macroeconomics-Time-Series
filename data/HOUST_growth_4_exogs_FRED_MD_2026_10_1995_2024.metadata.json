@@ -1,0 +1,33 @@
+{
+  "source": "data/2026-10-MD.csv",
+  "source_sha256": "56df9d964f9c846c076a924bad81c3a8ba85f865805c8a564b10c2ffeaaeebfe",
+  "output": "data/HOUST_growth_4_exogs_FRED_MD_2026_10_1995_2024.csv",
+  "output_sha256": "7bf3c6f6cb87bcb92c8f19e12d67a67885e6f4d5a9fea821ce1be5ae01dc5e74",
+  "target": "HOUST_growth_mom_pct",
+  "features": [
+    "PERMIT_growth_mom_pct",
+    "GS10",
+    "RPI_growth_mom_pct",
+    "UNRATE"
+  ],
+  "transformations": {
+    "HOUST_growth_mom_pct": "100 * diff(log(HOUST))",
+    "PERMIT_growth_mom_pct": "100 * diff(log(PERMIT))",
+    "GS10": "level",
+    "RPI_growth_mom_pct": "100 * diff(log(RPI))",
+    "UNRATE": "level"
+  },
+  "source_columns": {
+    "HOUST_growth_mom_pct": "HOUST",
+    "PERMIT_growth_mom_pct": "PERMIT",
+    "GS10": "GS10",
+    "RPI_growth_mom_pct": "RPI",
+    "UNRATE": "UNRATE"
+  },
+  "already_transformed": true,
+  "preprocessing_note": "Preserve supplied transformations; no additional differencing.",
+  "rows": 360,
+  "start": "1995-01-01",
+  "end": "2024-12-01",
+  "source_release_timing_verified": false
+}
